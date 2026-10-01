@@ -1,0 +1,19 @@
+[0.779s] Invoking command in '/home/ubuntu/ros_ws/src/my_robot_bringup': PYTHONPATH=/home/ubuntu/ros_ws/build/my_robot_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ubuntu/ros_ws/install/my_robot_bringup/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/my_robot_bringup build --build-base /home/ubuntu/ros_ws/build/my_robot_bringup/build install --record /home/ubuntu/ros_ws/build/my_robot_bringup/install.log --single-version-externally-managed install_data
+[0.981s] running egg_info
+[0.996s] writing ../../build/my_robot_bringup/my_robot_bringup.egg-info/PKG-INFO
+[0.997s] writing dependency_links to ../../build/my_robot_bringup/my_robot_bringup.egg-info/dependency_links.txt
+[0.997s] writing requirements to ../../build/my_robot_bringup/my_robot_bringup.egg-info/requires.txt
+[0.997s] writing top-level names to ../../build/my_robot_bringup/my_robot_bringup.egg-info/top_level.txt
+[1.027s] reading manifest file '../../build/my_robot_bringup/my_robot_bringup.egg-info/SOURCES.txt'
+[1.028s] writing manifest file '../../build/my_robot_bringup/my_robot_bringup.egg-info/SOURCES.txt'
+[1.028s] running build
+[1.028s] running build_py
+[1.029s] running install
+[1.033s] running install_lib
+[1.049s] running install_data
+[1.049s] running install_egg_info
+[1.065s] removing '/home/ubuntu/ros_ws/install/my_robot_bringup/lib/python3.12/site-packages/my_robot_bringup-0.0.0-py3.12.egg-info' (and everything under it)
+[1.066s] Copying ../../build/my_robot_bringup/my_robot_bringup.egg-info to /home/ubuntu/ros_ws/install/my_robot_bringup/lib/python3.12/site-packages/my_robot_bringup-0.0.0-py3.12.egg-info
+[1.067s] running install_scripts
+[1.174s] writing list of installed files to '/home/ubuntu/ros_ws/build/my_robot_bringup/install.log'
+[1.194s] Invoked command in '/home/ubuntu/ros_ws/src/my_robot_bringup' returned '0': PYTHONPATH=/home/ubuntu/ros_ws/build/my_robot_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ubuntu/ros_ws/install/my_robot_bringup/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/my_robot_bringup build --build-base /home/ubuntu/ros_ws/build/my_robot_bringup/build install --record /home/ubuntu/ros_ws/build/my_robot_bringup/install.log --single-version-externally-managed install_data

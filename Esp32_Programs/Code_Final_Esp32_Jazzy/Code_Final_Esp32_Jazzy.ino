@@ -28,43 +28,46 @@
 #include <rclc/executor.h>
 
 #include <rmw_microros/rmw_microros.h>
+#include <rosidl_runtime_c/string_functions.h> //TIEMPO
+
+// /joint_states en micro-ROS
+#include <sensor_msgs/msg/joint_state.h>
+#include <rosidl_runtime_c/string_functions.h>
+#include <rosidl_runtime_c/primitives_sequence_functions.h>
 
 #include <math.h>
+
+
 
 // ======================================================
 // MACROS
 // ======================================================
 
-#define RCCHECK(fn)                                      \
-  {                                                      \
-    rcl_ret_t temp_rc = fn;                              \
-    if ((temp_rc != RCL_RET_OK))                         \
-    {                                                    \
-      return false;                                      \
-    }                                                    \
+#define RCCHECK(fn) \
+  { \
+    rcl_ret_t temp_rc = fn; \
+    if ((temp_rc != RCL_RET_OK)) { \
+      return false; \
+    } \
   }
 
-#define EXECUTE_EVERY_N_MS(MS, X)                        \
-  do                                                     \
-  {                                                      \
-    static volatile int64_t init = -1;                   \
-    if (init == -1)                                      \
-    {                                                    \
-      init = uxr_millis();                               \
-    }                                                    \
-    if (uxr_millis() - init > MS)                        \
-    {                                                    \
-      X;                                                 \
-      init = uxr_millis();                               \
-    }                                                    \
+#define EXECUTE_EVERY_N_MS(MS, X) \
+  do { \
+    static volatile int64_t init = -1; \
+    if (init == -1) { \
+      init = uxr_millis(); \
+    } \
+    if (uxr_millis() - init > MS) { \
+      X; \
+      init = uxr_millis(); \
+    } \
   } while (0)
 
 // ======================================================
 // CONNECTION STATES
 // ======================================================
 
-enum states
-{
+enum states {
   WAITING_AGENT,
   AGENT_AVAILABLE,
   AGENT_CONNECTED,
@@ -130,15 +133,15 @@ volatile long encL = 0;
 // ======================================================
 
 const float WHEEL_RADIUS = 0.03235;
-const float WHEEL_BASE   = 0.18;
-const float PPR          = 4230.0;
+const float WHEEL_BASE = 0.18;
+const float PPR = 4230.0;
 
 // ======================================================
 // MOTOR INVERSION
 // ======================================================
 
 #define INVERT_RIGHT false
-#define INVERT_LEFT  true
+#define INVERT_LEFT true
 
 // ======================================================
 // CONTROL
@@ -156,7 +159,7 @@ float rpmL = 0.0;
 float rpmR_f = 0.0;
 float rpmL_f = 0.0;
 
-float alphaRPM = 0.20;
+float alphaRPM = 0.70;
 
 // ======================================================
 // PID
@@ -204,7 +207,7 @@ float vR = 0;
 
 bool odom_initialized = true;  // Inicio datos x , y, y yaw en 0
 
-double theta_offset = 0;   // Ayuda en datos peuqeños de theta(yaw)
+double theta_offset = 0;  // Ayuda en datos peuqeños de theta(yaw)
 
 
 double theta_pub = 0;
@@ -214,7 +217,7 @@ double theta_pub = 0;
 // ======================================================
 
 float theta_encoder = 0.0;
-float theta_imu     = 0.0;
+float theta_imu = 0.0;
 
 // 20% IMU + 80% encoders
 float fusionAlpha = 0.00;
@@ -260,6 +263,8 @@ float gz_offset = 0;
 float roll = 0;
 float pitch = 0;
 float yaw = 0;
+float yaw_filtered = 0;
+float yawAlpha = 0.97;
 
 // ======================================================
 // FILTERS
@@ -268,7 +273,7 @@ float yaw = 0;
 float alphaIMU = 0.95;
 
 float accelLowPass = 0.97;
-float gyroLowPass  = 0.88;
+float gyroLowPass = 0.88;
 
 // ======================================================
 // DHT
@@ -306,6 +311,13 @@ tf2_msgs__msg__TFMessage tf_msg;
 
 geometry_msgs__msg__TransformStamped tf_transforms[1];
 
+// #### OBOJETOS JOINTS ########### de mensaje y publicador 
+sensor_msgs__msg__JointState joint_states_msg;
+rcl_publisher_t pub_joint_states;
+// Acumuladores de posición articular (en radianes)
+double left_wheel_pos = 0.0;
+double right_wheel_pos = 0.0;
+
 // ======================================================
 // WATCHDOG
 // ======================================================
@@ -318,15 +330,13 @@ const unsigned long CMD_TIMEOUT = 900;
 // ROS TIME
 // ======================================================
 
-builtin_interfaces__msg__Time getTime()
-{
+builtin_interfaces__msg__Time getTime() {
   builtin_interfaces__msg__Time t;
 
   int64_t time_ns =
     rmw_uros_epoch_nanos();
 
-  if (time_ns <= 0)
-  {
+  if (time_ns <= 0) {
     t.sec = 0;
     t.nanosec = 0;
     return t;
@@ -345,24 +355,22 @@ builtin_interfaces__msg__Time getTime()
 // ISR RIGHT
 // ======================================================
 
-void encR_A_ISR()
-{
+void encR_A_ISR() {
   bool A = digitalRead(ENC_R_A);
   bool B = digitalRead(ENC_R_B);
 
-  if(A == B)
+  if (A == B)
     encR++;
   else
     encR--;
 }
 
 
-void encR_B_ISR()
-{
+void encR_B_ISR() {
   bool A = digitalRead(ENC_R_A);
   bool B = digitalRead(ENC_R_B);
 
-  if(A != B)
+  if (A != B)
     encR++;
   else
     encR--;
@@ -372,24 +380,22 @@ void encR_B_ISR()
 // ISR LEFT
 // ======================================================
 
-void encL_A_ISR()
-{
+void encL_A_ISR() {
   bool A = digitalRead(ENC_L_A);
   bool B = digitalRead(ENC_L_B);
 
-  if(A == B)
+  if (A == B)
     encL++;
   else
     encL--;
 }
 
 
-void encL_B_ISR()
-{
+void encL_B_ISR() {
   bool A = digitalRead(ENC_L_A);
   bool B = digitalRead(ENC_L_B);
 
-  if(A != B)
+  if (A != B)
     encL++;
   else
     encL--;
@@ -399,9 +405,8 @@ void encL_B_ISR()
 // CMD CALLBACK
 // ======================================================
 
-void cmdVelCallback(const void * msgin)
-{
-  const geometry_msgs__msg__Twist * msg =
+void cmdVelCallback(const void *msgin) {
+  const geometry_msgs__msg__Twist *msg =
     (const geometry_msgs__msg__Twist *)msgin;
 
   last_cmd_time = millis();
@@ -410,29 +415,25 @@ void cmdVelCallback(const void * msgin)
     constrain(
       msg->linear.x,
       -0.40,
-       0.40);
+      0.40);
 
   float angular =
     constrain(
       msg->angular.z,
       -2.5,
-       2.5);
+      2.5);
 
   float vR =
-    linear +
-    (WHEEL_BASE / 2.0) * angular;
+    linear + (WHEEL_BASE / 2.0) * angular;
 
   float vL =
-    linear -
-    (WHEEL_BASE / 2.0) * angular;
+    linear - (WHEEL_BASE / 2.0) * angular;
 
   targetRPM_R =
-    (vR * 60.0) /
-    (2.0 * PI * WHEEL_RADIUS);
+    (vR * 60.0) / (2.0 * PI * WHEEL_RADIUS);
 
   targetRPM_L =
-    (vL * 60.0) /
-    (2.0 * PI * WHEEL_RADIUS);
+    (vL * 60.0) / (2.0 * PI * WHEEL_RADIUS);
 }
 
 // ======================================================
@@ -444,11 +445,9 @@ void driveMotor(
   int in1,
   int in2,
   int channel,
-  bool invert)
-{
-  if (abs(pwm) < 10)
-  {
-      pwm = 0;
+  bool invert) {
+  if (abs(pwm) < 10) {
+    pwm = 0;
   }
   bool dir = pwm >= 0;
 
@@ -457,9 +456,7 @@ void driveMotor(
 
   int value = abs(pwm);
 
-  if (value > 0 &&
-      value < MIN_PWM)
-  {
+  if (value > 0 && value < MIN_PWM) {
     value = MIN_PWM;
   }
 
@@ -469,8 +466,7 @@ void driveMotor(
       0,
       MAX_PWM);
 
-  if (value == 0)
-  {
+  if (value == 0) {
     digitalWrite(in1, LOW);
     digitalWrite(in2, LOW);
 
@@ -479,13 +475,10 @@ void driveMotor(
     return;
   }
 
-  if (dir)
-  {
+  if (dir) {
     digitalWrite(in1, LOW);
     digitalWrite(in2, HIGH);
-  }
-  else
-  {
+  } else {
     digitalWrite(in1, HIGH);
     digitalWrite(in2, LOW);
   }
@@ -500,17 +493,13 @@ void driveMotor(
 float rampTarget(
   float current,
   float target,
-  float step)
-{
-  if (current < target)
-  {
+  float step) {
+  if (current < target) {
     current += step;
 
     if (current > target)
       current = target;
-  }
-  else if (current > target)
-  {
+  } else if (current > target) {
     current -= step;
 
     if (current < target)
@@ -524,14 +513,12 @@ float rampTarget(
 // MPU
 // ======================================================
 
-void setupI2C()
-{
+void setupI2C() {
   Wire.begin(22, 21);
   Wire.setClock(400000);
 }
 
-void setupMPU()
-{
+void setupMPU() {
   Wire.beginTransmission(MPU6050_ADDR);
   Wire.write(0x6B);
   Wire.write(0x00);
@@ -553,8 +540,7 @@ void setupMPU()
   Wire.endTransmission(true);
 }
 
-void readMPU()
-{
+void readMPU() {
   Wire.beginTransmission(MPU6050_ADDR);
 
   Wire.write(0x3B);
@@ -575,8 +561,7 @@ void readMPU()
   GyZ = Wire.read() << 8 | Wire.read();
 }
 
-void convertRawData()
-{
+void convertRawData() {
   ax = AcX / 16384.0;
   ay = AcY / 16384.0;
   az = AcZ / 16384.0;
@@ -586,42 +571,37 @@ void convertRawData()
   gz = (GyZ - gz_offset) / 131.0;
 }
 
-void applyFilters()
-{
+void applyFilters() {
+  // Filtrado Aceleración 
   ax_f =
-    accelLowPass * ax_f +
-    (1 - accelLowPass) * ax;
+    accelLowPass * ax_f + (1 - accelLowPass) * ax;
 
   ay_f =
-    accelLowPass * ay_f +
-    (1 - accelLowPass) * ay;
+    accelLowPass * ay_f + (1 - accelLowPass) * ay;
 
   az_f =
-    accelLowPass * az_f +
-    (1 - accelLowPass) * az;
-
+    accelLowPass * az_f + (1 - accelLowPass) * az;
+  // FIltrado Giroscópio
   gx_f =
-    gyroLowPass * gx_f +
-    (1 - gyroLowPass) * gx;
+    gyroLowPass * gx_f + (1 - gyroLowPass) * gx;
 
   gy_f =
-    gyroLowPass * gy_f +
-    (1 - gyroLowPass) * gy;
+    gyroLowPass * gy_f + (1 - gyroLowPass) * gy;
 
   gz_f =
-    gyroLowPass * gz_f +
-    (1 - gyroLowPass) * gz;
+    gyroLowPass * gz_f + (1 - gyroLowPass) * gz;
 }
 
-void integrateGyro(float dt)
-{
+void integrateGyro(float dt) {
   roll += gx_f * dt;
   pitch += gy_f * dt;
   yaw += gz_f * dt;
+
+  yaw_filtered = yawAlpha * yaw_filtered + (1 - yawAlpha) * yaw;
 }
 
-void processIMU(float dt)
-{
+
+void processIMU(float dt) {
   convertRawData();
 
   applyFilters();
@@ -629,8 +609,7 @@ void processIMU(float dt)
   integrateGyro(dt);
 }
 
-void readRawGyro()
-{
+void readRawGyro() {
   Wire.beginTransmission(MPU6050_ADDR);
 
   Wire.write(0x43);
@@ -643,20 +622,16 @@ void readRawGyro()
     true);
 
   GyX =
-    Wire.read() << 8 |
-    Wire.read();
+    Wire.read() << 8 | Wire.read();
 
   GyY =
-    Wire.read() << 8 |
-    Wire.read();
+    Wire.read() << 8 | Wire.read();
 
   GyZ =
-    Wire.read() << 8 |
-    Wire.read();
+    Wire.read() << 8 | Wire.read();
 }
 
-void calibrateGyro()
-{
+void calibrateGyro() {
   long gx_sum = 0;
   long gy_sum = 0;
   long gz_sum = 0;
@@ -665,8 +640,7 @@ void calibrateGyro()
 
   delay(3000);
 
-  for (int i = 0; i < samples; i++)
-  {
+  for (int i = 0; i < samples; i++) {
     readRawGyro();
 
     gx_sum += GyX;
@@ -690,13 +664,11 @@ void calibrateGyro()
 // DHT
 // ======================================================
 
-void setupDHT()
-{
+void setupDHT() {
   dht.begin();
 }
 
-void readDHT()
-{
+void readDHT() {
   humidity =
     dht.readHumidity();
 
@@ -708,8 +680,7 @@ void readDHT()
 // CREATE ENTITIES
 // ======================================================
 
-bool createEntities()
-{
+bool createEntities() {
   allocator =
     rcl_get_default_allocator();
 
@@ -805,12 +776,16 @@ bool createEntities()
       &cmdVelCallback,
       ON_NEW_DATA));
 
-  tf_msg.transforms.data =
-    tf_transforms;
+  
 
   tf_msg.transforms.size = 1;
-
   tf_msg.transforms.capacity = 1;
+  tf_msg.transforms.data = (geometry_msgs__msg__TransformStamped*) malloc(1 * sizeof(geometry_msgs__msg__TransformStamped)); 
+  //tf_msg.transforms.data = tf_transforms;}
+
+  // Inicializar cadenas internas de la transformada 0
+  rosidl_runtime_c__String__assign(&tf_msg.transforms.data[0].header.frame_id, "odom");
+  rosidl_runtime_c__String__assign(&tf_msg.transforms.data[0].child_frame_id, "base_footprint");
 
   rmw_uros_sync_session(1000);
 
@@ -821,9 +796,8 @@ bool createEntities()
 // DESTROY ENTITIES
 // ======================================================
 
-void destroyEntities()
-{
-  rmw_context_t * rmw_context =
+void destroyEntities() {
+  rmw_context_t *rmw_context =
     rcl_context_get_rmw_context(
       &support.context);
 
@@ -866,12 +840,36 @@ void destroyEntities()
     &support);
 }
 
+//=========DELCARACIÓN /JOINT STATES============
+//=============================================
+void setupMicroROSComponents() {
+  // 1. Crear el publicador
+  rclc_publisher_init_default(
+    &pub_joint_states,
+    &node,
+    ROSIDL_GET_MSG_TYPE_SUPPORT(sensor_msgs, msg, JointState),
+    "/joint_states");
+
+  // 2. Reservar memoria para 2 joints (Rueda Izquierda y Rueda Derecha)
+  joint_states_msg.name.size = 2;
+  joint_states_msg.name.capacity = 2;
+  joint_states_msg.name.data = (rosidl_runtime_c__String*) malloc(2 * sizeof(rosidl_runtime_c__String));
+
+  // Asignar los nombres exactos definidos en tu URDF (<joint name="...">)
+  rosidl_runtime_c__String__assign(&joint_states_msg.name.data[0], "left_wheel_joint");
+  rosidl_runtime_c__String__assign(&joint_states_msg.name.data[1], "right_wheel_joint");
+
+  // Reservar memoria para posiciones (2 elementos)
+  rosidl_runtime_c__double__Sequence__init(&joint_states_msg.position, 2);
+  // Reservar memoria para velocidades (2 elementos)
+  rosidl_runtime_c__double__Sequence__init(&joint_states_msg.velocity, 2);
+}
+
 // ======================================================
 // SETUP
 // ======================================================
 
-void setup()
-{
+void setup() {
   vL = 0;
   vR = 0;
 
@@ -889,6 +887,8 @@ void setup()
   calibrateGyro();
 
   set_microros_transports();
+
+  setupMicroROSComponents();
 
   pinMode(STBY, OUTPUT);
 
@@ -943,8 +943,7 @@ void setup()
 // MAIN CONTROL LOOP
 // ======================================================
 
-void robotControlLoop()
-{
+void robotControlLoop() {
   static unsigned long lastControl = millis();
 
   if (millis() - lastControl < 20)
@@ -958,9 +957,7 @@ void robotControlLoop()
 
   // WATCHDOG
 
-  if (millis() - last_cmd_time >
-      CMD_TIMEOUT)
-  {
+  if (millis() - last_cmd_time > CMD_TIMEOUT) {
     targetRPM_R = 0;
     targetRPM_L = 0;
 
@@ -986,14 +983,14 @@ void robotControlLoop()
 
   static long prevR = 0;
   static long prevL = 0;
-
+  
   long currentR = encR;
   long currentL = encL;
 
   long deltaR =
     currentR - prevR;
 
-  long   deltaL =
+  long deltaL =
     currentL - prevL;
 
   prevR = currentR;
@@ -1002,44 +999,34 @@ void robotControlLoop()
   // RPM
 
   rpmR =
-    (deltaR / PPR) *
-    (60.0 / dt);
+    (deltaR / PPR) * (60.0 / dt);
 
   rpmL =
-    (deltaL / PPR) *
-    (60.0 / dt);
+    (deltaL / PPR) * (60.0 / dt);
 
   rpmL = -rpmL;
 
   // FILTER RPM
 
   rpmR_f =
-    alphaRPM * rpmR +
-    (1.0 - alphaRPM) *
-    rpmR_f;
+    alphaRPM * rpmR + (1.0 - alphaRPM) * rpmR_f;
 
   rpmL_f =
-    alphaRPM * rpmL +
-    (1.0 - alphaRPM) *
-    rpmL_f;
+    alphaRPM * rpmL + (1.0 - alphaRPM) * rpmL_f;
 
   // =====================================
   // PID RIGHT
   // =====================================
 
-  if (abs(smoothTargetR) < 1.0)
-  {
+  if (abs(smoothTargetR) < 1.0) {
     pwmR = 0;
 
     iR = 0;
 
     eR_prev = 0;
-  }
-  else
-  {
+  } else {
     eR =
-      smoothTargetR -
-      rpmR_f;
+      smoothTargetR - rpmR_f;
 
     iR += eR * dt;
 
@@ -1052,28 +1039,22 @@ void robotControlLoop()
     eR_prev = eR;
 
     pwmR =
-      kp * eR +
-      ki * iR +
-      kd * dR;
+      kp * eR + ki * iR + kd * dR;
   }
 
   // =====================================
   // PID LEFT
   // =====================================
 
-  if (abs(smoothTargetL) < 1.0)
-  {
+  if (abs(smoothTargetL) < 1.0) {
     pwmL = 0;
 
     iL = 0;
 
     eL_prev = 0;
-  }
-  else
-  {
+  } else {
     eL =
-      smoothTargetL -
-      rpmL_f;
+      smoothTargetL - rpmL_f;
 
     iL += eL * dt;
 
@@ -1086,9 +1067,7 @@ void robotControlLoop()
     eL_prev = eL;
 
     pwmL =
-      kp * eL +
-      ki * iL +
-      kd * dL;
+      kp * eL + ki * iL + kd * dL;
   }
 
   pwmR =
@@ -1119,7 +1098,9 @@ void robotControlLoop()
     CH_L,
     INVERT_LEFT);
 
-  // IMU
+  // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
+  //         IMU
+  // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
 
   readMPU();
 
@@ -1127,277 +1108,254 @@ void robotControlLoop()
 
   // VELOCITIES
 
-  float vR =
-    (rpmR_f *
-     2.0 *
-     PI *
-     WHEEL_RADIUS)
-    / 60.0;
+  float vR = (rpmR_f * 2.0 * PI * WHEEL_RADIUS) / 60.0;
 
-  float vL =
-    (rpmL_f *
-     2.0 *
-     PI *
-     WHEEL_RADIUS)
-    / 60.0;
+  float vL = (rpmL_f * 2.0 * PI * WHEEL_RADIUS) / 60.0;
 
-  float linear =
-    (vR + vL) / 2.0;
+  float linear = (vR + vL) / 2.0;
 
-  float angular_encoder =
-    (vR - vL) / WHEEL_BASE;
+  float angular_encoder = (vR - vL) / WHEEL_BASE;
 
-  float angular_imu =
-    gz_f * PI / 180.0;
+  float angular_imu = gz_f * PI / 180.0; // En rad/s directo sin umbralizar a 0
 
-  if (fabs(angular_imu) < 0.03)
-  {
-    angular_imu = 0.0;
-  }
+  //if (fabs(angular_imu) < 0.03) {angular_imu = 0.0;}
 
-  theta_encoder +=
-    angular_encoder * dt;
+  theta_encoder += angular_encoder * dt;
 
-  theta_imu +=
-    angular_imu * dt;
+  theta_imu += angular_imu * dt;
 
-  theta =
-    fusionAlpha *
-    theta_imu +
-    (1.0 - fusionAlpha) *
-    theta_encoder;
+  theta = fusionAlpha * theta_imu + (1.0 - fusionAlpha) * theta_encoder;
 
-  x +=
-    linear *
-    cos(theta) *
-    dt;
+  x += linear * cos(theta) * dt;
 
-  y +=
-    linear *
-    sin(theta) *
-    dt;
+  y += linear * sin(theta) * dt;
 
-  // ODOM
+  // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
+  // ====ODOM========
+  // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
 
-  odom_msg.header.stamp =
-    getTime();
+  // Calculamos el cuaternión 2D 
+  double qz = sin(theta / 2.0);
+  double qw = cos(theta / 2.0);
+  builtin_interfaces__msg__Time current_time = getTime();
 
-  odom_msg.header.frame_id.data =
-    (char*)"odom";
+  odom_msg.header.stamp = current_time;
 
-  odom_msg.child_frame_id.data =
-    (char*)"base_footprint";
+  rosidl_runtime_c__String__assign(&odom_msg.header.frame_id, "odom");
+  rosidl_runtime_c__String__assign(&odom_msg.child_frame_id, "base_footprint");
+
+  //odom_msg.header.frame_id.data = (char *)"odom";
+  //odom_msg.child_frame_id.data = (char *)"base_footprint";
 
   odom_msg.pose.pose.position.x = x;
   odom_msg.pose.pose.position.y = y;
+  odom_msg.pose.pose.position.z = 0.0;
 
-  odom_msg.pose.pose.orientation.z =
-    sin(theta / 2.0);
-
-  odom_msg.pose.pose.orientation.w =
-    cos(theta / 2.0);
+  odom_msg.pose.pose.orientation.x = 0.0;
+  odom_msg.pose.pose.orientation.y = 0.0;
+  odom_msg.pose.pose.orientation.z = qz;
+  odom_msg.pose.pose.orientation.w = qw;
 
   // ==============================
   // FILTRO DE REPOSO
   // ==============================
 
-  if (fabs(linear) < 0.005)
-  {
-      linear = 0.0;
+  if (fabs(linear) < 0.005) {
+    linear = 0.0;
   }
 
-
-  if (fabs(angular_encoder) < 0.01)
-  {
-      angular_encoder = 0.0;
+  if (fabs(angular_encoder) < 0.01) {
+    angular_encoder = 0.0;
   }
 
-  odom_msg.twist.twist.linear.x =
-    linear;
+  odom_msg.twist.twist.linear.x = linear;
+  odom_msg.twist.twist.linear.y = 0.0;
+  odom_msg.twist.twist.linear.z = 0.0;
 
-  odom_msg.twist.twist.angular.z =
-    angular_encoder;
+  odom_msg.twist.twist.angular.x = 0.0;
+  odom_msg.twist.twist.angular.y = 0.0;
+  odom_msg.twist.twist.angular.z = angular_encoder;
 
-  // COVARIANZAS ODOM
-  for (int i = 0; i < 36; i++)
-  {
+  // COVARIANZAS ODOM y Twist (6x6)
+  for (int i = 0; i < 36; i++) {
     odom_msg.pose.covariance[i] = 0.0;
     odom_msg.twist.covariance[i] = 0.0;
   }
+  // Covarianzas de Pose (6x6)
+  odom_msg.pose.covariance[0]  = 0.001; // X
+  odom_msg.pose.covariance[7]  = 0.001; // Y
+  odom_msg.pose.covariance[14] = 1e-9;  // Z (No medido)
+  odom_msg.pose.covariance[21] = 1e-9;  // Roll
+  odom_msg.pose.covariance[28] = 1e-9;  // Pitch
+  odom_msg.pose.covariance[35] = 0.03;  // Yaw
 
-  odom_msg.pose.covariance[0]  = 0.02;  // x
-  odom_msg.pose.covariance[7]  = 0.02;  // y
+  // Covarianzas de Twist (6x6)
+  for (int i = 0; i < 36; i++) { odom_msg.twist.covariance[i] = 0.0; }
+  odom_msg.twist.covariance[0]  = 0.001; // Vx
+  odom_msg.twist.covariance[7]  = 1e-9;  // Vy (No-holonómico)
+  odom_msg.twist.covariance[14] = 1e-9;  // Vz
+  odom_msg.twist.covariance[21] = 1e-9;  // Vroll
+  odom_msg.twist.covariance[28] = 1e-9;  // Vpitch
+  odom_msg.twist.covariance[35] = 0.01;  // Vyaw
+  
+  /*
+  odom_msg.pose.covariance[0] = 0.02;   // x
+  odom_msg.pose.covariance[7] = 0.02;   // y
   odom_msg.pose.covariance[35] = 0.05;  // yaw
 
-  odom_msg.twist.covariance[0]  = 0.02;
-  odom_msg.twist.covariance[7]  = 0.02;
+  odom_msg.twist.covariance[0] = 0.02;
+  odom_msg.twist.covariance[7] = 0.02;
   odom_msg.twist.covariance[35] = 0.05;
+  */
 
-  rcl_publish(
-    &pub_odom,
-    &odom_msg,
-    NULL);
+  rcl_publish(&pub_odom, &odom_msg, NULL);
 
-  // TF
+  // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
+  // =====TF=====
+  // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
+  tf_transforms[0].header.stamp = current_time;
+  rosidl_runtime_c__String__assign(&tf_transforms[0].header.frame_id, "odom");
+  rosidl_runtime_c__String__assign(&tf_transforms[0].child_frame_id, "base_footprint");
+  //tf_transforms[0].header.frame_id.data = (char *)"odom";
+  //tf_transforms[0].child_frame_id.data = (char *)"base_footprint";
 
-  tf_transforms[0].header.stamp =
-    getTime();
-
-  tf_transforms[0].header.frame_id.data =
-    (char*)"odom";
-
-  tf_transforms[0].child_frame_id.data =
-    (char*)"base_footprint";
-
-  if(odom_initialized)
-  {
-      theta_offset = theta;
-
-      odom_initialized = false;
-  } 
+  if (odom_initialized) {
+    theta_offset = theta;
+    odom_initialized = false;
+  }
 
 
   double theta_pub = theta - theta_offset;
 
 
-
   tf_transforms[0].transform.translation.x = x;
   tf_transforms[0].transform.translation.y = y;
+  tf_transforms[0].transform.translation.z = 0.0;
 
+  tf_transforms[0].transform.rotation.x = 0.0;
+  tf_transforms[0].transform.rotation.y = 0.0;
+  tf_transforms[0].transform.rotation.z = qz;
+  tf_transforms[0].transform.rotation.w = qw;
 
-  tf_transforms[0].transform.rotation.z =
-      sin(theta_pub / 2.0);
+  rcl_publish(&pub_tf, &tf_msg, NULL);
+  
+  // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
+  //  IMU===== USING THETA FUSION
+  // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
 
-  tf_transforms[0].transform.rotation.w =
-      cos(theta_pub / 2.0);
+  imu_msg.header.stamp = current_time;
+  rosidl_runtime_c__String__assign(&imu_msg.header.frame_id, "imu_link");
+  //imu_msg.header.frame_id.data = (char *)"imu_link";
 
-  rcl_publish(
-    &pub_tf,
-    &tf_msg,
-    NULL);
+  imu_msg.orientation.x = 0.0;
+  imu_msg.orientation.y = 0.0;
+  imu_msg.orientation.z = qz;
+  imu_msg.orientation.w = qw;
 
-  // IMU USING THETA FUSION
+  //imu_msg.orientation.z = sin(theta_pub / 2.0);
+  //imu_msg.orientation.w = cos(theta_pub / 2.0);
 
-  imu_msg.header.stamp =
-    getTime();
+  imu_msg.angular_velocity.x = 0.0;
+  imu_msg.angular_velocity.y = 0.0;
+  imu_msg.angular_velocity.z = angular_imu;
 
-  imu_msg.header.frame_id.data =
-    (char*)"imu_link";
+  imu_msg.linear_acceleration.x = ax_f * 9.81;
+  imu_msg.linear_acceleration.y = ay_f * 9.81;
+  imu_msg.linear_acceleration.z = az_f * 9.81;
 
-  imu_msg.orientation.z =
-    sin(theta_pub / 2.0);
-
-  imu_msg.orientation.w =
-    cos(theta_pub / 2.0);
-
-  imu_msg.angular_velocity.z =
-    angular_imu;
-
-  imu_msg.linear_acceleration.x =
-    ax_f * 9.81;
-
-  imu_msg.linear_acceleration.y =
-    ay_f * 9.81;
-
-  imu_msg.linear_acceleration.z =
-    az_f * 9.81;
-    
-  // COVARIAZAS IMU
-  for(int i=0;i<9;i++)
-  {
+  // COVARIAZAS IMU (3x3)
+  for (int i = 0; i < 9; i++) {
     imu_msg.orientation_covariance[i] = 0.0;
     imu_msg.angular_velocity_covariance[i] = 0.0;
     imu_msg.linear_acceleration_covariance[i] = 0.0;
   }
 
-  imu_msg.orientation_covariance[0] = 0.5;
-  imu_msg.orientation_covariance[4] = 0.5;
-  imu_msg.orientation_covariance[8] = 0.05;
+  imu_msg.orientation_covariance[0] = 0.001;
+  imu_msg.orientation_covariance[4] = 0.001;
+  imu_msg.orientation_covariance[8] = 0.005;
 
-  imu_msg.angular_velocity_covariance[0] = 0.01;
-  imu_msg.angular_velocity_covariance[4] = 0.01;
-  imu_msg.angular_velocity_covariance[8] = 0.02;
+  imu_msg.angular_velocity_covariance[0] = 0.0001;
+  imu_msg.angular_velocity_covariance[4] = 0.0001;
+  imu_msg.angular_velocity_covariance[8] = 0.001;
 
-  imu_msg.linear_acceleration_covariance[0] = 0.1;
-  imu_msg.linear_acceleration_covariance[4] = 0.1;
+  imu_msg.linear_acceleration_covariance[0] = 0.01;
+  imu_msg.linear_acceleration_covariance[4] = 0.01;
   imu_msg.linear_acceleration_covariance[8] = 0.1;
 
-  rcl_publish(
-    &pub_imu,
-    &imu_msg,
-    NULL);
+  rcl_publish(&pub_imu, &imu_msg, NULL);
 
-  // DHT
-
+  // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
+  //       DHT
+  // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
   static unsigned long lastDHT = millis();
 
-  if (millis() - lastDHT >= 5000)
-  {
+  if (millis() - lastDHT >= 5000) {
     lastDHT = millis();
 
     readDHT();
 
-    temp_msg.header.stamp =
-      getTime();
+    temp_msg.header.stamp = current_time;
 
-    temp_msg.temperature =
-      temperature;
+    temp_msg.temperature = temperature;
 
-    humidity_msg.header.stamp =
-      getTime();
+    humidity_msg.header.stamp = current_time;
 
-    humidity_msg.relative_humidity =
-      humidity / 100.0;
+    humidity_msg.relative_humidity = humidity / 100.0;
 
-    rcl_publish(
-      &pub_temp,
-      &temp_msg,
-      NULL);
+    rcl_publish(&pub_temp, &temp_msg, NULL);
 
-    rcl_publish(
-      &pub_humidity,
-      &humidity_msg,
-      NULL);
+    rcl_publish(&pub_humidity, &humidity_msg, NULL);
   }
+
+  // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
+  // CALCULOS /joint_states
+  // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
+
+  // v_left y v_right en m/s; WHEEL_RADIUS en metros
+  double w_left = vL / WHEEL_RADIUS;   // velocidad angular rueda izq (rad/s)
+  double w_right = vR / WHEEL_RADIUS; // velocidad angular rueda der (rad/s)
+
+  // Integración de la posición angular acumulada (dt en segundos)
+  left_wheel_pos += w_left * dt;
+  right_wheel_pos += w_right * dt;
+
+  joint_states_msg.header.stamp = current_time; // Asignar al mensaje de JointState
+
+  joint_states_msg.position.data[0] = left_wheel_pos;  // Posición izq en radianes
+  joint_states_msg.position.data[1] = right_wheel_pos; // Posición der en radianes
+
+  joint_states_msg.velocity.data[0] = w_left;          // Velocidad izq rad/s
+  joint_states_msg.velocity.data[1] = w_right;         // Velocidad der rad/s
+
+  rcl_publish(&pub_joint_states, &joint_states_msg, NULL);
 }
 
 // ======================================================
 // LOOP
 // ======================================================
 
-void loop()
-{
-  switch (state)
-  {
+void loop() {
+  switch (state) {
     case WAITING_AGENT:
 
       EXECUTE_EVERY_N_MS(
         1000,
         state =
-          (RMW_RET_OK ==
-           rmw_uros_ping_agent(100, 1))
-          ? AGENT_AVAILABLE
-          : WAITING_AGENT;
-      );
+          (RMW_RET_OK == rmw_uros_ping_agent(100, 1))
+            ? AGENT_AVAILABLE
+            : WAITING_AGENT;);
 
       break;
 
     case AGENT_AVAILABLE:
-
-      if (createEntities())
-      {
+      // Crear nodo, publicadores, etc.
+      if (createEntities()) {
         state = AGENT_CONNECTED;
-
-        Serial.println(
-          "micro-ROS connected!");
-      }
-      else
-      {
+        Serial.println("micro-ROS connected!");
+      } else {
         destroyEntities();
-
         state = WAITING_AGENT;
       }
-
       break;
 
     case AGENT_CONNECTED:
@@ -1405,14 +1363,11 @@ void loop()
       EXECUTE_EVERY_N_MS(
         2000,
         state =
-          (RMW_RET_OK ==
-           rmw_uros_ping_agent(100, 1))
-          ? AGENT_CONNECTED
-          : AGENT_DISCONNECTED;
-      );
+          (RMW_RET_OK == rmw_uros_ping_agent(100, 1))
+            ? AGENT_CONNECTED
+            : AGENT_DISCONNECTED;);
 
-      if (state == AGENT_CONNECTED)
-      {
+      if (state == AGENT_CONNECTED) {
         rclc_executor_spin_some(
           &executor,
           RCL_MS_TO_NS(5));

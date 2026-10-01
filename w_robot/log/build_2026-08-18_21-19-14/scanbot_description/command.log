@@ -1,0 +1,1 @@
+Invoking command in '/home/ubuntu/ros_ws/build/scanbot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake /home/ubuntu/ros_ws/src/scanbot_description -DCMAKE_INSTALL_PREFIX=/home/ubuntu/ros_ws/install/scanbot_description

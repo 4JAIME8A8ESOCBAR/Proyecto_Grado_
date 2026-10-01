@@ -1,0 +1,5 @@
+[0mCMake Error: The INTERFACE_QT_MAJOR_VERSION property of "Qt5::Core" does
+not agree with the value of QT_MAJOR_VERSION already determined
+for "my_robot_gui_panel".
+[0m
+[0mCMake Generate step failed.  Build files cannot be regenerated correctly.[0m

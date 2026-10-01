@@ -3,6 +3,9 @@ FROM osrf/ros:jazzy-desktop-full
 # Evitar prompts interactivos
 ENV DEBIAN_FRONTEND=noninteractive
 
+RUN apt-get update && apt-get install -y --reinstall ubuntu-keyring ca-certificates gnupg2 curl wget git nano \
+    && rm -rf /var/lib/apt/lists/*
+
 # 1. Herramientas básicas y dependencias de sistema para Webots
 RUN apt-get update && apt-get install -y \
     nano \
@@ -10,6 +13,7 @@ RUN apt-get update && apt-get install -y \
     curl \
     gnupg2 \
     ca-certificates \
+    git \
     # Dependencias de control y navegación (Sin Gazebo)
     ros-jazzy-ros2-control \
     ros-jazzy-ros2-controllers \
@@ -20,6 +24,11 @@ RUN apt-get update && apt-get install -y \
     ros-jazzy-tf2-ros \
     ros-jazzy-tf2-geometry-msgs \
     ros-jazzy-ackermann-msgs \
+    # Foxglove, Navegación y SLAM
+    ros-jazzy-foxglove-bridge \
+    ros-jazzy-rmw-cyclonedds-cpp \
+    ros-jazzy-navigation2 \
+    ros-jazzy-slam-toolbox \
     # Dependencias gráficas y de audio necesarias para la UI de Webots
     libnss3 \
     libxcomposite1 \
@@ -74,6 +83,7 @@ RUN echo "source /opt/ros/jazzy/setup.bash" >> /home/$USERNAME/.bashrc && \
     echo "alias robot_visualizate='colcon build && source install/setup.bash && ros2 launch scanbot_description display.launch.py'" >> /home/$USERNAME/.bashrc && \
     echo "export WEBOTS_HOME=/usr/local/webots" >> /home/$USERNAME/.bashrc
 
+ 
 # Volver a root para manejar el entrypoint
 USER root
 COPY entrypoint.sh /entrypoint.sh

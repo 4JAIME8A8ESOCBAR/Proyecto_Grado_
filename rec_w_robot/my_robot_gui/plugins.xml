@@ -1,0 +1,9 @@
+<library path="my_robot_gui_panel">
+  <class name="my_robot_gui/MyRobotPanel"
+         type="my_robot_gui::MyRobotPanel"
+         base_class_type="rviz_common::Panel">
+    <description>
+      Panel personalizado para el control del robot en RViz2.
+    </description>
+  </class>
+</library>

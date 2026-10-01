@@ -1,0 +1,19 @@
+[0.293s] Invoking command in '/home/ubuntu/ros_ws/build/my_robot_gui': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake /home/ubuntu/ros_ws/src/my_robot_gui -DCMAKE_INSTALL_PREFIX=/home/ubuntu/ros_ws/install/my_robot_gui
+[0.571s] -- Configuring incomplete, errors occurred!
+[0.572s] [31mCMake Error at CMakeLists.txt:14 (find_package):
+[0.572s]   By not providing "FindQt6.cmake" in CMAKE_MODULE_PATH this project has
+[0.572s]   asked CMake to find a package configuration file provided by "Qt6", but
+[0.572s]   CMake did not find one.
+[0.572s] 
+[0.572s]   Could not find a package configuration file provided by "Qt6" with any of
+[0.572s]   the following names:
+[0.573s] 
+[0.573s]     Qt6Config.cmake
+[0.573s]     qt6-config.cmake
+[0.573s] 
+[0.573s]   Add the installation prefix of "Qt6" to CMAKE_PREFIX_PATH or set "Qt6_DIR"
+[0.573s]   to a directory containing one of the above files.  If "Qt6" provides a
+[0.573s]   separate development package or SDK, be sure it has been installed.
+[0.573s] 
+[0.573s] [0m
+[0.576s] Invoked command in '/home/ubuntu/ros_ws/build/my_robot_gui' returned '1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake /home/ubuntu/ros_ws/src/my_robot_gui -DCMAKE_INSTALL_PREFIX=/home/ubuntu/ros_ws/install/my_robot_gui

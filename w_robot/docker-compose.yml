@@ -16,6 +16,7 @@ services:
     command: bash
     environment:
       ROS_DOMAIN_ID: 0
+      #ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET: 
       DISPLAY: ${DISPLAY} # Forward X11 display
       NVIDIA_DRIVER_CAPABILITIES: all #compute,utility,graphics # Allow GPU access
       NVIDIA_VISIBLE_DEVICES: all # Expose all GPUs
@@ -28,6 +29,8 @@ services:
       - /tmp/.X11-unix:/tmp/.X11-unix
       - $PWD:/home/ubuntu/ros_ws
       - webots_config:/home/ubuntu/.config/Cyberbotics
+    ports:
+      - "8765:8765"
     #deploy:
     #  resources:
     #    reservations:
