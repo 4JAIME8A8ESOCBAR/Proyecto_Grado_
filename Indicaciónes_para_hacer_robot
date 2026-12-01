@@ -1,0 +1,10 @@
+2. Quiero lograr SLAM con visualización en Rviz. Como tal se tiene el robot diferencial(con raspberry pi5) donde se debería ejecutar todo de slam, y computadora con contenedro docker para ros jazzy, para comunicarse, leer y visualizar los datos en la computadora.
+3. Tengo ya un paquete existente que esta en el package andres@andresHp:~/Documents/Proyecto_G/w_robot/src/view_robot_pkg$. Además que mi contenedor docker esta en andres@andresHp:~/Documents/Proyecto_G/w_robot para ejecuación directa. Puedes observar los códigos que hay alli. También ya esta el package turtlebot3.
+En contexto de lo que se tiene ejecutando en el contenedor es el modelo .urdf visualizado en Rviz "view_robot_pkg", conexión foxglvoe studio en otro package "robot_bringup", y lo tutlebot package para ros jazzy, y en "robot_sim_p" son unas pruebas en .launch.py de navegación y logalización. 
+4. Si se añade más archivos en python. 
+5. Como tal la esp32 ya recibe /cmd_vel y publica /odom, /imu, /scan (RPLIDAR ejecutado desde robot diferencial), /joint_states, /tf, además de un sensor de temeperatura y humedad, /temperature y /humidity.
+6. Me conecto al robot diferencial(raspberry pi5) y recibo datos mediante wifi, con domain ID=0, donde ya esta en inicio marcado el ID en robot diferencial, y al inciar el contenedor docker. Pero de igual manera estoy conectado por ssh para poder programar desde la raspberry pi5.
+
+
+
+

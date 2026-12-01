@@ -1,0 +1,33 @@
+-- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/ubuntu/ros_ws/build/scanbot_description
+-- Install configuration: ""
+-- Execute custom install script
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/urdf/scanbot_description.csv
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/urdf/scanbot_description.urdf.xacro
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/meshes/Left_Gear_link.STL
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/meshes/Left_Scatter_Gear_link.STL
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/meshes/Right_Gear_link.STL
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/meshes/Right_Scatter_Gear_link.STL
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/meshes/base_link.STL
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/launch/display.launch.py
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/launch/gazebo.launch
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/rviz/scanbot.rviz
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/config/joint_names_ScanBot__f.yaml
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/ament_index/resource_index/package_run_dependencies/scanbot_description
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/ament_index/resource_index/parent_prefix_path/scanbot_description
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/environment/ament_prefix_path.sh
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/environment/ament_prefix_path.dsv
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/environment/path.sh
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/environment/path.dsv
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/local_setup.bash
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/local_setup.sh
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/local_setup.zsh
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/local_setup.dsv
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/package.dsv
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/ament_index/resource_index/packages/scanbot_description
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/cmake/scanbot_descriptionConfig.cmake
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/cmake/scanbot_descriptionConfig-version.cmake
+-- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/package.xml

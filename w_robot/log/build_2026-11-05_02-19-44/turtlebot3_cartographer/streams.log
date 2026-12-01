@@ -1,0 +1,30 @@
+[0.026s] Invoking command in '/home/ubuntu/ros_ws/build/turtlebot3_cartographer': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/ubuntu/ros_ws/build/turtlebot3_cartographer -- -j16 -l16
+[0.466s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.466s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.466s] -- Configuring done (0.3s)
+[0.466s] -- Generating done (0.0s)
+[0.466s] -- Build files have been written to: /home/ubuntu/ros_ws/build/turtlebot3_cartographer
+[0.728s] Invoked command in '/home/ubuntu/ros_ws/build/turtlebot3_cartographer' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/ubuntu/ros_ws/build/turtlebot3_cartographer -- -j16 -l16
+[0.729s] Invoking command in '/home/ubuntu/ros_ws/build/turtlebot3_cartographer': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --install /home/ubuntu/ros_ws/build/turtlebot3_cartographer
+[0.747s] -- Install configuration: ""
+[0.748s] -- Execute custom install script
+[0.750s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/config/turtlebot3_lds_2d.lua
+[0.750s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/launch/cartographer.launch.py
+[0.750s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/launch/occupancy_grid.launch.py
+[0.750s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/rviz/tb3_cartographer.rviz
+[0.751s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/ament_index/resource_index/package_run_dependencies/turtlebot3_cartographer
+[0.751s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/ament_index/resource_index/parent_prefix_path/turtlebot3_cartographer
+[0.751s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/environment/ament_prefix_path.sh
+[0.754s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/environment/ament_prefix_path.dsv
+[0.754s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/environment/path.sh
+[0.754s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/environment/path.dsv
+[0.754s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/local_setup.bash
+[0.754s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/local_setup.sh
+[0.755s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/local_setup.zsh
+[0.755s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/local_setup.dsv
+[0.755s] -- Symlinking: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/package.dsv
+[0.782s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/ament_index/resource_index/packages/turtlebot3_cartographer
+[0.782s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/cmake/turtlebot3_cartographerConfig.cmake
+[0.782s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/cmake/turtlebot3_cartographerConfig-version.cmake
+[0.782s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/package.xml
+[0.785s] Invoked command in '/home/ubuntu/ros_ws/build/turtlebot3_cartographer' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --install /home/ubuntu/ros_ws/build/turtlebot3_cartographer

@@ -1,0 +1,8 @@
+[0.255s] Invoking command in '/home/ubuntu/ros_ws/build/turtlebot3_navigation2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake /home/ubuntu/ros_ws/src/turtlebot3/turtlebot3_navigation2 -DCMAKE_INSTALL_PREFIX=/home/ubuntu/ros_ws/install/turtlebot3_navigation2
+[0.656s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.656s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.656s] -- Configuring done (0.3s)
+[0.656s] -- Generating done (0.0s)
+[0.656s] -- Build files have been written to: /home/ubuntu/ros_ws/build/turtlebot3_navigation2
+[0.670s] Invoked command in '/home/ubuntu/ros_ws/build/turtlebot3_navigation2' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake /home/ubuntu/ros_ws/src/turtlebot3/turtlebot3_navigation2 -DCMAKE_INSTALL_PREFIX=/home/ubuntu/ros_ws/install/turtlebot3_navigation2
+[0.670s] Invoking command in '/home/ubuntu/ros_ws/build/turtlebot3_navigation2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/ubuntu/ros_ws/build/turtlebot3_navigation2 -- -j16 -l16

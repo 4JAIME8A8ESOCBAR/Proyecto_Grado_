@@ -1,0 +1,21 @@
+[0.038s] Invoking command in '/home/ubuntu/ros_ws/build/turtlebot3_node': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ubuntu/ros_ws/install/view_robot_pkg:/home/ubuntu/ros_ws/install/my_robot_bringup:/opt/ros/jazzy /usr/bin/cmake /home/ubuntu/ros_ws/src/turtlebot3/turtlebot3_node -DCMAKE_INSTALL_PREFIX=/home/ubuntu/ros_ws/install/turtlebot3_node
+[0.571s] [31mCMake Error at CMakeLists.txt:20 (find_package):
+[0.572s]   By not providing "Finddynamixel_sdk.cmake" in CMAKE_MODULE_PATH this
+[0.572s]   project has asked CMake to find a package configuration file provided by
+[0.572s]   "dynamixel_sdk", but CMake did not find one.
+[0.573s] 
+[0.573s]   Could not find a package configuration file provided by "dynamixel_sdk"
+[0.573s]   with any of the following names:
+[0.573s] 
+[0.573s]     dynamixel_sdkConfig.cmake
+[0.573s]     dynamixel_sdk-config.cmake
+[0.573s] 
+[0.573s]   Add the installation prefix of "dynamixel_sdk" to CMAKE_PREFIX_PATH or set
+[0.573s]   "dynamixel_sdk_DIR" to a directory containing one of the above files.  If
+[0.573s]   "dynamixel_sdk" provides a separate development package or SDK, be sure it
+[0.573s]   has been installed.
+[0.573s] 
+[0.574s] [0m
+[0.574s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.574s] -- Configuring incomplete, errors occurred!
+[0.585s] Invoked command in '/home/ubuntu/ros_ws/build/turtlebot3_node' returned '1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ubuntu/ros_ws/install/view_robot_pkg:/home/ubuntu/ros_ws/install/my_robot_bringup:/opt/ros/jazzy /usr/bin/cmake /home/ubuntu/ros_ws/src/turtlebot3/turtlebot3_node -DCMAKE_INSTALL_PREFIX=/home/ubuntu/ros_ws/install/turtlebot3_node

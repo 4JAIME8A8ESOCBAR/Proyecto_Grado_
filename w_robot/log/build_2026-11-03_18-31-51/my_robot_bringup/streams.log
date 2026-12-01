@@ -1,0 +1,21 @@
+[1.641s] Invoking command in '/home/ubuntu/ros_ws/build/my_robot_bringup': PYTHONPATH=/home/ubuntu/ros_ws/build/my_robot_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ubuntu/ros_ws/install/my_robot_bringup/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/ubuntu/ros_ws/build/my_robot_bringup/build --no-deps symlink_data --force
+[2.121s] running develop
+[2.467s] running egg_info
+[2.496s] writing my_robot_bringup.egg-info/PKG-INFO
+[2.497s] writing dependency_links to my_robot_bringup.egg-info/dependency_links.txt
+[2.497s] writing requirements to my_robot_bringup.egg-info/requires.txt
+[2.498s] writing top-level names to my_robot_bringup.egg-info/top_level.txt
+[2.575s] reading manifest file 'my_robot_bringup.egg-info/SOURCES.txt'
+[2.577s] writing manifest file 'my_robot_bringup.egg-info/SOURCES.txt'
+[2.615s] running build_ext
+[2.616s] Creating /home/ubuntu/ros_ws/install/my_robot_bringup/lib/python3.12/site-packages/my-robot-bringup.egg-link (link to .)
+[2.617s] 
+[2.618s] Installed /home/ubuntu/ros_ws/build/my_robot_bringup
+[2.618s] running symlink_data
+[2.619s] symbolically linking /home/ubuntu/ros_ws/build/my_robot_bringup/resource/my_robot_bringup -> /home/ubuntu/ros_ws/install/my_robot_bringup/share/ament_index/resource_index/packages
+[2.620s] symbolically linking /home/ubuntu/ros_ws/build/my_robot_bringup/package.xml -> /home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup
+[2.622s] symbolically linking /home/ubuntu/ros_ws/build/my_robot_bringup/launch/main_robot.launch.py -> /home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/launch
+[2.622s] symbolically linking /home/ubuntu/ros_ws/build/my_robot_bringup/launch/station_control.launch.py -> /home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/launch
+[2.623s] symbolically linking /home/ubuntu/ros_ws/build/my_robot_bringup/launch/foxglove_bridge.launch.py -> /home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/launch
+[2.623s] symbolically linking /home/ubuntu/ros_ws/build/my_robot_bringup/config/foxglove_layout.json -> /home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/config
+[2.785s] Invoked command in '/home/ubuntu/ros_ws/build/my_robot_bringup' returned '0': PYTHONPATH=/home/ubuntu/ros_ws/build/my_robot_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ubuntu/ros_ws/install/my_robot_bringup/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/ubuntu/ros_ws/build/my_robot_bringup/build --no-deps symlink_data --force

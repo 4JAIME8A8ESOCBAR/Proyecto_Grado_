@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>oak_d_detect</name>
+  <version>0.0.1</version>
+  <description>
+    Ejecuta un modelo YOLO de postura (standing/lying) DENTRO de la OAK-D
+    (VPU) y publica las detecciones junto con la distancia camara->persona.
+  </description>
+  <maintainer email="jaime.escobar.c@ucb.edu.bo">andres</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- Paquete 100% Python (ament_python): no se compila C++. -->
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>vision_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

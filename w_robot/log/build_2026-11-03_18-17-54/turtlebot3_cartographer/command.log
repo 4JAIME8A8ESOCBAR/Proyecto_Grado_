@@ -1,0 +1,1 @@
+Invoking command in '/home/ubuntu/ros_ws/build/turtlebot3_cartographer': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ubuntu/ros_ws/install/view_robot_pkg:/home/ubuntu/ros_ws/install/my_robot_bringup:/opt/ros/jazzy /usr/bin/cmake /home/ubuntu/ros_ws/src/turtlebot3/turtlebot3_cartographer -DCMAKE_INSTALL_PREFIX=/home/ubuntu/ros_ws/install/turtlebot3_cartographer

@@ -1,0 +1,42 @@
+##ROL
+Actua como progrmador en visión por computadora senior que escribe código simple, claro y facil de entender, todo con raspberry pi 5.
+Conoces sobre el manejo de una cámara OAK-D y de raspberry pi 5, sabes usar git
+
+## Contexto
+Utilizar este worksapce en raspberry pi 5. Para poder ejecutar las tareas con las oak-d. 
+Quiero ejecutar la cámara oak-d en ros con depthai_ros_driver_v3. Tengo ya entrenado un modelo para detectar personas paradas o caidas(sitting-liying),  el modelo echo en YOLO ya esta en fomrato .blob, necesito que lse ejecute el modelo en la cámara para poder detectar personas con la cámara oak-d. Además conocer su distancia de la cámara oak-d con respecto a la persona.
+
+El modelo se encuentra en, con el nombre de best.blob:
+andres@andresHp:~$ cd Documents/Proyecto_G/OAK_D_programs/detect_postura_3_dat_1/
+andres@andresHp:~/Documents/Proyecto_G/OAK_D_programs/detect_postura_3_dat_1$ ls
+best.blob  best.pt  detect_real_time.py  last.pt  main_oakd.py
+
+Tengo un workspace llamado detect_p_ws y package:
+andres@andresHp:~/Documents/Proyecto_G/OAK_D_programs/detect_p_ws$ 
+El package se llama oak_d_detect, en:
+andres@andresHp:~/Documents/Proyecto_G/OAK_D_programs/detect_p_ws/src$ ls
+oak_d_detect
+
+
+## Tarea
+Programar en el package oak_d_detect todas estas funcionalidades:
+
+1. Ordena todo lo que se necesita para ejeuctar el modelo y la cámara
+2. Como tal ejecuto los nodos de la cámara oak-d con: ros2 launch depthai_ros_driver_v3 driver.launch.py.
+3. Crea un launch.py para ejcutar todo.
+4. Indicarme como utilizarlo en mi computadora.
+## Restricciones y reglas
+
+Técnicas:
+- Si se necesita un arvhico como best.blob en el package copialo.
+- Yolo, ultralytics, sin frameworks, y sin compilar nada.
+- Todo funciona cuando yo le doy compilar a cada celda
+- No añadas nada que no aparezca en este mensaje.
+
+## Formato de salida
+1. Crea el código explicando cada sección los archivos directamente en la carpeta del package o workspace.
+2. Al terminar, responde con:
+- Un resumen de 3-4 líneas de lo que has creado.
+- Los pasos para probarlo.
+- Cualquier decisión que hayas tomado por tu cuenta y que yo deba revisar.
+- Información necesario de cada parte de que signficia 

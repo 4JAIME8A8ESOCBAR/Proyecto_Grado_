@@ -28,7 +28,7 @@
 #include <rclc/executor.h>
 
 #include <rmw_microros/rmw_microros.h>
-#include <rosidl_runtime_c/string_functions.h> //TIEMPO
+#include <rosidl_runtime_c/string_functions.h>  //TIEMPO
 
 // /joint_states en micro-ROS
 #include <sensor_msgs/msg/joint_state.h>
@@ -36,7 +36,6 @@
 #include <rosidl_runtime_c/primitives_sequence_functions.h>
 
 #include <math.h>
-
 
 
 // ======================================================
@@ -159,15 +158,17 @@ float rpmL = 0.0;
 float rpmR_f = 0.0;
 float rpmL_f = 0.0;
 
-float alphaRPM = 0.70;
+float alphaRPM = 0.15f;
+
+float dt;
 
 // ======================================================
 // PID
 // ======================================================
 
-float kp = 1.8;
-float ki = 0.8;
-float kd = 0.15;
+float kp = 0.8;//1.8;
+float ki = 1.5;//0.8;
+float kd = 0.8;//0.15;
 
 float eR = 0;
 float eL = 0;
@@ -175,11 +176,16 @@ float eL = 0;
 float eR_prev = 0;
 float eL_prev = 0;
 
-float iR = 0;
+float iR = 0; 
 float iL = 0;
 
 int pwmR = 0;
+
+
 int pwmL = 0;
+
+unsigned long lastControl = 0;
+unsigned long prev_T;
 
 // ======================================================
 // PWM LIMITS
@@ -200,7 +206,7 @@ const float TARGET_RAMP = 8.0;
 
 float x = 0.0;
 float y = 0.0;
-float theta = 0.0;
+volatile float theta = 0.0;
 
 float vL = 0;
 float vR = 0;
@@ -310,13 +316,21 @@ sensor_msgs__msg__RelativeHumidity humidity_msg;
 tf2_msgs__msg__TFMessage tf_msg;
 
 geometry_msgs__msg__TransformStamped tf_transforms[1];
+rosidl_runtime_c__String joint_names_storage[2];
+double joint_pos_storage[2] = { 0.0, 0.0 };
+double joint_vel_storage[2] = { 0.0, 0.0 };
+double joint_eff_storage[2] = { 0.0, 0.0 };
 
-// #### OBOJETOS JOINTS ########### de mensaje y publicador 
+// #### OBOJETOS JOINTS ########### de mensaje y publicador
 sensor_msgs__msg__JointState joint_states_msg;
 rcl_publisher_t pub_joint_states;
+rosidl_runtime_c__String joint_names[2];
+double joint_pos[2] = { 0.0, 0.0 };
+double joint_vel[2] = { 0.0, 0.0 };
+double joint_eff[2] = { 0.0, 0.0 };
 // Acumuladores de posición articular (en radianes)
-double left_wheel_pos = 0.0;
-double right_wheel_pos = 0.0;
+double Left_Gear_pos = 0.0;
+double Right_Gear_pos = 0.0;
 
 // ======================================================
 // WATCHDOG
@@ -440,31 +454,25 @@ void cmdVelCallback(const void *msgin) {
 // MOTOR
 // ======================================================
 
-void driveMotor(
-  int pwm,
-  int in1,
-  int in2,
-  int channel,
-  bool invert) {
+void driveMotor(int pwm, int in1, int in2, int channel, bool invert) {
   if (abs(pwm) < 10) {
     pwm = 0;
+    digitalWrite(in1, LOW);
+    digitalWrite(in2, LOW);
+    ledcWrite(channel, 0);
+    //return;
   }
+
   bool dir = pwm >= 0;
+  if (invert) dir = !dir;
 
-  if (invert)
-    dir = !dir;
-
-  int value = abs(pwm);
+  int value = constrain(abs(pwm), 0, MAX_PWM);
 
   if (value > 0 && value < MIN_PWM) {
     value = MIN_PWM;
   }
 
-  value =
-    constrain(
-      value,
-      0,
-      MAX_PWM);
+  value = constrain(value, 0, MAX_PWM);
 
   if (value == 0) {
     digitalWrite(in1, LOW);
@@ -472,6 +480,13 @@ void driveMotor(
 
     ledcWrite(channel, 0);
 
+    return;
+  }
+  if (value == 0) {
+    // CAMBIO: Frenado activo (Brake) en lugar de inercia libre (Coast)
+    digitalWrite(in1, HIGH);
+    digitalWrite(in2, HIGH);
+    ledcWrite(channel, MAX_PWM); // Freno total aplicando ciclo de trabajo máximo en corto
     return;
   }
 
@@ -542,12 +557,12 @@ void setupMPU() {
 
 void readMPU() {
   Wire.beginTransmission(MPU6050_ADDR);
-
   Wire.write(0x3B);
-
   Wire.endTransmission(false);
 
-  Wire.requestFrom(MPU6050_ADDR, 14, true);
+  // LECTURA LIMPIA: Convertimos la dirección y la cantidad a (uint8_t)
+  Wire.requestFrom((uint8_t)MPU6050_ADDR, (uint8_t)14, (bool)true);
+  //Wire.requestFrom(MPU6050_ADDR, 14, true);
 
   AcX = Wire.read() << 8 | Wire.read();
   AcY = Wire.read() << 8 | Wire.read();
@@ -572,7 +587,7 @@ void convertRawData() {
 }
 
 void applyFilters() {
-  // Filtrado Aceleración 
+  // Filtrado Aceleración
   ax_f =
     accelLowPass * ax_f + (1 - accelLowPass) * ax;
 
@@ -611,15 +626,12 @@ void processIMU(float dt) {
 
 void readRawGyro() {
   Wire.beginTransmission(MPU6050_ADDR);
-
   Wire.write(0x43);
-
   Wire.endTransmission(false);
 
-  Wire.requestFrom(
-    MPU6050_ADDR,
-    6,
-    true);
+  // LECTURA LIMPIA: 6 bytes a leer
+  Wire.requestFrom((uint8_t)MPU6050_ADDR, (uint8_t)6, (bool)true);
+  //Wire.requestFrom(MPU6050_ADDR, 6, true);
 
   GyX =
     Wire.read() << 8 | Wire.read();
@@ -676,13 +688,46 @@ void readDHT() {
     dht.readTemperature();
 }
 
+void publishDHT() {
+  static unsigned long lastDHT = 0;
+  if (millis() - lastDHT >= 5000) {
+    lastDHT = millis();
+
+    readDHT();
+    builtin_interfaces__msg__Time current_time = getTime();
+
+    temp_msg.header.stamp = current_time;
+    temp_msg.temperature = temperature;
+
+    humidity_msg.header.stamp = current_time;
+    humidity_msg.relative_humidity = humidity / 100.0;
+
+    rcl_publish(&pub_temp, &temp_msg, NULL);
+    rcl_publish(&pub_humidity, &humidity_msg, NULL);
+  }
+}
+
 // ======================================================
 // CREATE ENTITIES
 // ======================================================
 
 bool createEntities() {
-  allocator =
-    rcl_get_default_allocator();
+  allocator = rcl_get_default_allocator();
+
+  //lastControlMicros = micros();
+  last_cmd_time = micros();
+
+  targetRPM_R = 0.0f;
+  targetRPM_L = 0.0f;
+
+  smoothTargetR = 0.0f;
+  smoothTargetL = 0.0f;
+
+  iR = 0.0f;
+  iL = 0.0f;
+
+  eR_prev = 0.0f;
+  eL_prev = 0.0f;
 
   RCCHECK(
     rclc_support_init(
@@ -757,9 +802,17 @@ bool createEntities() {
         msg,
         TFMessage),
       "/tf"));
+  RCCHECK(
+    rclc_publisher_init_default(
+      &pub_joint_states,
+      &node,
+      ROSIDL_GET_MSG_TYPE_SUPPORT(
+        sensor_msgs,
+        msg,
+        JointState),
+      "/joint_states"));
 
-  executor =
-    rclc_executor_get_zero_initialized_executor();
+  executor = rclc_executor_get_zero_initialized_executor();
 
   RCCHECK(
     rclc_executor_init(
@@ -776,18 +829,41 @@ bool createEntities() {
       &cmdVelCallback,
       ON_NEW_DATA));
 
-  
+  // 4. Asignación de Frames estáticos
+  rosidl_runtime_c__String__assign(&odom_msg.header.frame_id, "odom");
+  rosidl_runtime_c__String__assign(&odom_msg.child_frame_id, "base_footprint");
+  rosidl_runtime_c__String__assign(&imu_msg.header.frame_id, "IMU_link");
 
+  //tf_msg.transforms.data = (geometry_msgs__msg__TransformStamped*) malloc(1 * sizeof(geometry_msgs__msg__TransformStamped));
+  tf_msg.transforms.data = tf_transforms;
   tf_msg.transforms.size = 1;
   tf_msg.transforms.capacity = 1;
-  tf_msg.transforms.data = (geometry_msgs__msg__TransformStamped*) malloc(1 * sizeof(geometry_msgs__msg__TransformStamped)); 
-  //tf_msg.transforms.data = tf_transforms;}
-
   // Inicializar cadenas internas de la transformada 0
   rosidl_runtime_c__String__assign(&tf_msg.transforms.data[0].header.frame_id, "odom");
   rosidl_runtime_c__String__assign(&tf_msg.transforms.data[0].child_frame_id, "base_footprint");
 
-  rmw_uros_sync_session(1000);
+
+  // --- CONFIGURACIÓN ESTÁTICA JOINT STATES ---
+  rosidl_runtime_c__String__assign(&joint_names_storage[0], "left_wheel_joint");
+  rosidl_runtime_c__String__assign(&joint_names_storage[1], "right_wheel_joint");
+
+  joint_states_msg.name.data = joint_names_storage;
+  joint_states_msg.name.size = 2;
+  joint_states_msg.name.capacity = 2;
+
+  joint_states_msg.position.data = joint_pos_storage;
+  joint_states_msg.position.size = 2;
+  joint_states_msg.position.capacity = 2;
+
+  joint_states_msg.velocity.data = joint_vel_storage;
+  joint_states_msg.velocity.size = 2;
+  joint_states_msg.velocity.capacity = 2;
+
+  joint_states_msg.effort.data = joint_eff_storage;
+  joint_states_msg.effort.size = 2;
+  joint_states_msg.effort.capacity = 2;
+
+  rmw_uros_sync_session(100);
 
   return true;
 }
@@ -825,6 +901,9 @@ void destroyEntities() {
   rcl_publisher_fini(
     &pub_tf,
     &node);
+  rcl_publisher_fini(
+    &pub_joint_states,
+    &node);
 
   rcl_subscription_fini(
     &sub_cmd,
@@ -838,6 +917,23 @@ void destroyEntities() {
 
   rclc_support_fini(
     &support);
+
+  if (tf_msg.transforms.data != NULL) {
+    free(tf_msg.transforms.data);
+    tf_msg.transforms.data = NULL;
+  }
+  // Liberar memoria de cadenas/secuencias /**/
+  //rosidl_runtime_c__String__Sequence__fini((rosidl_runtime_c__String__Sequence*)&joint_states_msg.name);
+  //rosidl_runtime_c__double__Sequence__fini(&joint_states_msg.position);
+  //rosidl_runtime_c__double__Sequence__fini(&joint_states_msg.velocity);
+  //rosidl_runtime_c__double__Sequence__fini(&joint_states_msg.effort);
+  rosidl_runtime_c__String__fini(&tf_transforms[0].header.frame_id);
+  rosidl_runtime_c__String__fini(&tf_transforms[0].child_frame_id);
+  tf_msg.transforms.data = NULL;
+  tf_msg.transforms.size = 0;
+  tf_msg.transforms.capacity = 0;
+  rosidl_runtime_c__String__fini(&joint_names_storage[0]);
+  rosidl_runtime_c__String__fini(&joint_names_storage[1]);
 }
 
 //=========DELCARACIÓN /JOINT STATES============
@@ -853,16 +949,17 @@ void setupMicroROSComponents() {
   // 2. Reservar memoria para 2 joints (Rueda Izquierda y Rueda Derecha)
   joint_states_msg.name.size = 2;
   joint_states_msg.name.capacity = 2;
-  joint_states_msg.name.data = (rosidl_runtime_c__String*) malloc(2 * sizeof(rosidl_runtime_c__String));
+  joint_states_msg.name.data = (rosidl_runtime_c__String *)malloc(2 * sizeof(rosidl_runtime_c__String));
 
   // Asignar los nombres exactos definidos en tu URDF (<joint name="...">)
-  rosidl_runtime_c__String__assign(&joint_states_msg.name.data[0], "left_wheel_joint");
-  rosidl_runtime_c__String__assign(&joint_states_msg.name.data[1], "right_wheel_joint");
+  //rosidl_runtime_c__String__assign(&joint_states_msg.name.data[0], "left_wheel_joint");
+  //rosidl_runtime_c__String__assign(&joint_states_msg.name.data[1], "right_wheel_joint");
 
   // Reservar memoria para posiciones (2 elementos)
   rosidl_runtime_c__double__Sequence__init(&joint_states_msg.position, 2);
   // Reservar memoria para velocidades (2 elementos)
   rosidl_runtime_c__double__Sequence__init(&joint_states_msg.velocity, 2);
+  rosidl_runtime_c__double__Sequence__init(&joint_states_msg.effort, 2);
 }
 
 // ======================================================
@@ -888,7 +985,7 @@ void setup() {
 
   set_microros_transports();
 
-  setupMicroROSComponents();
+  //setupMicroROSComponents();
 
   pinMode(STBY, OUTPUT);
 
@@ -944,143 +1041,139 @@ void setup() {
 // ======================================================
 
 void robotControlLoop() {
-  static unsigned long lastControl = millis();
+  //static unsigned long lastControl = micros();
+  //unsigned long nowMicros = micros();
+  /************* TIEMPOS ENCODER *************/
 
-  if (millis() - lastControl < 20)
+  static unsigned long lastControlMicros = 0;
+  unsigned long curr_T = micros();
+  
+  // Inicializar la primera vez para evitar saltos extraños de dt
+  if (lastControlMicros == 0) {
+    lastControlMicros = curr_T;
     return;
+  }
 
-  float dt =
-    (millis() - lastControl)
-    / 1000.0;
+  unsigned long elapsed = curr_T - lastControlMicros;
 
-  lastControl = millis();
+  // Ejecutar estrictamente cada 20,000 microsegundos (20 ms = 50 Hz)
+  if (elapsed < 20000UL) return;
+  
+  float dt = elapsed / 1000000.0f; // Será exactamente ~0.02s
+  lastControlMicros = curr_T;
+
+  // Protección de dt contra saltos imprevistos
+  if (dt <= 0.0001f || dt > 0.1f) {
+    dt = 0.02f;
+  }
+
+  //if (delta_T < 50000UL) return;
+
+  // Protección de dt contra saltos
+  //if (dt <= 0.0001f || dt > 0.1f) {
+  //  dt = 0.02f; // Forzar a 20ms si hubo un salto
+  //}
+
+  // Protección de dt contra saltos o congelamientos
+  //lastControl = nowMicros;
+  //if (dt <= 0.00f) return;
+  //if (dt > 0.1) dt = 0.02; // Limita dt a máximo 20ms en imprevistos
+  //bool intervaloLargo = dt > 0.1f;
 
   // WATCHDOG
 
   if (millis() - last_cmd_time > CMD_TIMEOUT) {
-    targetRPM_R = 0;
-    targetRPM_L = 0;
+    targetRPM_R = 0.0f;
+    targetRPM_L = 0.0f;
 
-    iR = 0;
-    iL = 0;
+    iR = 0.0f;
+    iL = 0.0f;
   }
 
   // RAMP
+  smoothTargetR = rampTarget(smoothTargetR, targetRPM_R, TARGET_RAMP);
+  smoothTargetL = rampTarget(smoothTargetL, targetRPM_L, TARGET_RAMP);
 
-  smoothTargetR =
-    rampTarget(
-      smoothTargetR,
-      targetRPM_R,
-      TARGET_RAMP);
 
-  smoothTargetL =
-    rampTarget(
-      smoothTargetL,
-      targetRPM_L,
-      TARGET_RAMP);
-
-  // ENCODERS
-
+  /************* POSITION ENCODERS*************/
   static long prevR = 0;
   static long prevL = 0;
-  
+
+  // Lectura atómica deshabilitando interrupciones brevemente
+  noInterrupts();
   long currentR = encR;
   long currentL = encL;
+  interrupts();
 
-  long deltaR =
-    currentR - prevR;
-
-  long deltaL =
-    currentL - prevL;
-
+  long deltaR = currentR - prevR;
   prevR = currentR;
+
+  long deltaL = currentL - prevL;
   prevL = currentL;
 
   // RPM
 
-  rpmR =
-    (deltaR / PPR) * (60.0 / dt);
+  rpmR = (deltaR / PPR) * (60.0f / dt);
 
-  rpmL =
-    (deltaL / PPR) * (60.0 / dt);
+  rpmL = (deltaL / PPR) * (60.0f / dt);
 
   rpmL = -rpmL;
 
   // FILTER RPM
 
-  rpmR_f =
-    alphaRPM * rpmR + (1.0 - alphaRPM) * rpmR_f;
+  rpmR_f = alphaRPM * rpmR + (1.0 - alphaRPM) * rpmR_f;
 
-  rpmL_f =
-    alphaRPM * rpmL + (1.0 - alphaRPM) * rpmL_f;
+  rpmL_f = alphaRPM * rpmL + (1.0 - alphaRPM) * rpmL_f;
+
+
+
+
 
   // =====================================
   // PID RIGHT
   // =====================================
+  //if (fabs(rpmR_f) < 0.1) rpmR_f = 0.0;
 
-  if (abs(smoothTargetR) < 1.0) {
+  if (abs(smoothTargetR) < 0.1f) {
     pwmR = 0;
-
-    iR = 0;
-
-    eR_prev = 0;
+    iR = 0.0f;
+    //eR = 0;
+    eR_prev = 0.0f;
   } else {
-    eR =
-      smoothTargetR - rpmR_f;
-
+    eR = smoothTargetR - rpmR_f;
     iR += eR * dt;
+    iR = constrain(iR, -80, 80);
 
-    iR =
-      constrain(iR, -80, 80);
-
-    float dR =
-      (eR - eR_prev) / dt;
-
+    float dR = (eR - eR_prev) / dt;
     eR_prev = eR;
 
-    pwmR =
-      kp * eR + ki * iR + kd * dR;
+    pwmR = kp * eR + ki * iR + kd * dR;
   }
 
   // =====================================
   // PID LEFT
   // =====================================
+  //if (fabs(rpmL_f) < 0.1) rpmL_f = 0.0;
 
-  if (abs(smoothTargetL) < 1.0) {
+  if (abs(smoothTargetL) < 0.1f) {
     pwmL = 0;
-
-    iL = 0;
-
-    eL_prev = 0;
+    iL = 0.0f;
+    //eL = 0;
+    eL_prev = 0.0f;
   } else {
-    eL =
-      smoothTargetL - rpmL_f;
-
+    eL = smoothTargetL - rpmL_f;
     iL += eL * dt;
+    iL = constrain(iL, -80, 80);
 
-    iL =
-      constrain(iL, -80, 80);
-
-    float dL =
-      (eL - eL_prev) / dt;
-
+    float dL = (eL - eL_prev) / dt;
     eL_prev = eL;
 
-    pwmL =
-      kp * eL + ki * iL + kd * dL;
+    pwmL = kp * eL + ki * iL + kd * dL;
   }
 
-  pwmR =
-    constrain(
-      pwmR,
-      -MAX_PWM,
-      MAX_PWM);
+  pwmR = constrain(pwmR, -MAX_PWM, MAX_PWM);
 
-  pwmL =
-    constrain(
-      pwmL,
-      -MAX_PWM,
-      MAX_PWM);
+  pwmL = constrain(pwmL, -MAX_PWM, MAX_PWM);
 
   // DRIVE
 
@@ -1108,15 +1201,20 @@ void robotControlLoop() {
 
   // VELOCITIES
 
-  float vR = (rpmR_f * 2.0 * PI * WHEEL_RADIUS) / 60.0;
+  float vR = (rpmR_f * 2.0f * PI * WHEEL_RADIUS) / 60.0f;  //Rad/seg
 
-  float vL = (rpmL_f * 2.0 * PI * WHEEL_RADIUS) / 60.0;
+  float vL = (rpmL_f * 2.0f * PI * WHEEL_RADIUS) / 60.0f;  //Rad/seg
 
-  float linear = (vR + vL) / 2.0;
+  float linear = (vR + vL) / 2.0f;
 
   float angular_encoder = (vR - vL) / WHEEL_BASE;
 
-  float angular_imu = gz_f * PI / 180.0; // En rad/s directo sin umbralizar a 0
+  float angular_imu = gz_f * PI / 180.0f;  // En rad/s directo sin umbralizar a 0
+
+  // Si el robot está quieto, no integrar yaw desde el IMU (evita deriva por bias)
+  if (fabs(linear) < 0.005) {
+    angular_imu = 0.0;
+  }
 
   //if (fabs(angular_imu) < 0.03) {angular_imu = 0.0;}
 
@@ -1124,7 +1222,7 @@ void robotControlLoop() {
 
   theta_imu += angular_imu * dt;
 
-  theta = fusionAlpha * theta_imu + (1.0 - fusionAlpha) * theta_encoder;
+  theta = fusionAlpha * theta_imu + (1.0f - fusionAlpha) * theta_encoder;
 
   x += linear * cos(theta) * dt;
 
@@ -1134,7 +1232,7 @@ void robotControlLoop() {
   // ====ODOM========
   // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
 
-  // Calculamos el cuaternión 2D 
+  // Calculamos el cuaternión 2D
   double qz = sin(theta / 2.0);
   double qw = cos(theta / 2.0);
   builtin_interfaces__msg__Time current_time = getTime();
@@ -1182,8 +1280,8 @@ void robotControlLoop() {
     odom_msg.twist.covariance[i] = 0.0;
   }
   // Covarianzas de Pose (6x6)
-  odom_msg.pose.covariance[0]  = 0.001; // X
-  odom_msg.pose.covariance[7]  = 0.001; // Y
+  odom_msg.pose.covariance[0] = 0.001;  // X
+  odom_msg.pose.covariance[7] = 0.001;  // Y
   odom_msg.pose.covariance[14] = 1e-9;  // Z (No medido)
   odom_msg.pose.covariance[21] = 1e-9;  // Roll
   odom_msg.pose.covariance[28] = 1e-9;  // Pitch
@@ -1191,13 +1289,13 @@ void robotControlLoop() {
 
   // Covarianzas de Twist (6x6)
   for (int i = 0; i < 36; i++) { odom_msg.twist.covariance[i] = 0.0; }
-  odom_msg.twist.covariance[0]  = 0.001; // Vx
-  odom_msg.twist.covariance[7]  = 1e-9;  // Vy (No-holonómico)
+  odom_msg.twist.covariance[0] = 0.001;  // Vx
+  odom_msg.twist.covariance[7] = 1e-9;   // Vy (No-holonómico)
   odom_msg.twist.covariance[14] = 1e-9;  // Vz
   odom_msg.twist.covariance[21] = 1e-9;  // Vroll
   odom_msg.twist.covariance[28] = 1e-9;  // Vpitch
   odom_msg.twist.covariance[35] = 0.01;  // Vyaw
-  
+
   /*
   odom_msg.pose.covariance[0] = 0.02;   // x
   odom_msg.pose.covariance[7] = 0.02;   // y
@@ -1238,13 +1336,13 @@ void robotControlLoop() {
   tf_transforms[0].transform.rotation.w = qw;
 
   rcl_publish(&pub_tf, &tf_msg, NULL);
-  
+
   // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
   //  IMU===== USING THETA FUSION
   // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
 
   imu_msg.header.stamp = current_time;
-  rosidl_runtime_c__String__assign(&imu_msg.header.frame_id, "imu_link");
+  rosidl_runtime_c__String__assign(&imu_msg.header.frame_id, "IMU_link");
   //imu_msg.header.frame_id.data = (char *)"imu_link";
 
   imu_msg.orientation.x = 0.0;
@@ -1284,6 +1382,7 @@ void robotControlLoop() {
 
   rcl_publish(&pub_imu, &imu_msg, NULL);
 
+  /*
   // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
   //       DHT
   // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
@@ -1306,26 +1405,27 @@ void robotControlLoop() {
 
     rcl_publish(&pub_humidity, &humidity_msg, NULL);
   }
+  */
 
   // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
   // CALCULOS /joint_states
   // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
 
   // v_left y v_right en m/s; WHEEL_RADIUS en metros
-  double w_left = vL / WHEEL_RADIUS;   // velocidad angular rueda izq (rad/s)
-  double w_right = vR / WHEEL_RADIUS; // velocidad angular rueda der (rad/s)
+  double w_left = vL / WHEEL_RADIUS;   // velocidad angular rueda izq (rad/s). Conver de V_lineal
+  double w_right = vR / WHEEL_RADIUS;  // velocidad angular rueda der (rad/s). Conver de V_lineal
 
   // Integración de la posición angular acumulada (dt en segundos)
-  left_wheel_pos += w_left * dt;
-  right_wheel_pos += w_right * dt;
+  Left_Gear_pos += w_left * dt;
+  Right_Gear_pos += w_right * dt;
 
-  joint_states_msg.header.stamp = current_time; // Asignar al mensaje de JointState
+  joint_states_msg.header.stamp = current_time;  // Asignar al mensaje de JointState
 
-  joint_states_msg.position.data[0] = left_wheel_pos;  // Posición izq en radianes
-  joint_states_msg.position.data[1] = right_wheel_pos; // Posición der en radianes
+  joint_states_msg.position.data[0] = Left_Gear_pos;   // Posición izq en radianes
+  joint_states_msg.position.data[1] = Right_Gear_pos;  // Posición der en radianes
 
-  joint_states_msg.velocity.data[0] = w_left;          // Velocidad izq rad/s
-  joint_states_msg.velocity.data[1] = w_right;         // Velocidad der rad/s
+  joint_states_msg.velocity.data[0] = w_left;   // Velocidad Ang izq rad/s RUEDA IZQUIERDA
+  joint_states_msg.velocity.data[1] = w_right;  // Velocidad Ang der rad/s RUEDA DERECHA
 
   rcl_publish(&pub_joint_states, &joint_states_msg, NULL);
 }
@@ -1351,6 +1451,7 @@ void loop() {
       // Crear nodo, publicadores, etc.
       if (createEntities()) {
         state = AGENT_CONNECTED;
+        lastControl = millis();  // REINICIO CRÍTICO DEL TEMPORIZADOR
         Serial.println("micro-ROS connected!");
       } else {
         destroyEntities();
@@ -1373,14 +1474,16 @@ void loop() {
           RCL_MS_TO_NS(5));
 
         robotControlLoop();
-      }
+        publishDHT();
+      }  //else {
+      //  destroyEntities();
+      //}
 
       break;
 
     case AGENT_DISCONNECTED:
 
-      Serial.println(
-        "Agent disconnected!");
+      //Serial.println("Agent disconnected!");
 
       destroyEntities();
 

@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: oak_d_detect
+Version: 0.0.1
+Summary: Deteccion de postura (standing/lying) y distancia sobre OAK-D
+Maintainer: andres
+Maintainer-email: jaime.escobar.c@ucb.edu.bo
+License: Apache-2.0
+License-File: LICENSE
+Requires-Dist: setuptools
+Dynamic: license
+Dynamic: license-file
+Dynamic: maintainer
+Dynamic: maintainer-email
+Dynamic: requires-dist
+Dynamic: summary

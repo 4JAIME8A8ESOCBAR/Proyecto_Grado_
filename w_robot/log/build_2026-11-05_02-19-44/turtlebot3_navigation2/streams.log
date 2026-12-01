@@ -1,0 +1,38 @@
+[0.024s] Invoking command in '/home/ubuntu/ros_ws/build/turtlebot3_navigation2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/ubuntu/ros_ws/build/turtlebot3_navigation2 -- -j16 -l16
+[0.463s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.463s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.464s] -- Configuring done (0.3s)
+[0.464s] -- Generating done (0.0s)
+[0.464s] -- Build files have been written to: /home/ubuntu/ros_ws/build/turtlebot3_navigation2
+[0.701s] Invoked command in '/home/ubuntu/ros_ws/build/turtlebot3_navigation2' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/ubuntu/ros_ws/build/turtlebot3_navigation2 -- -j16 -l16
+[0.724s] Invoking command in '/home/ubuntu/ros_ws/build/turtlebot3_navigation2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --install /home/ubuntu/ros_ws/build/turtlebot3_navigation2
+[0.741s] -- Install configuration: ""
+[0.741s] -- Execute custom install script
+[0.742s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/launch/navigation2.launch.py
+[0.743s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/map/map.pgm
+[0.743s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/map/map.yaml
+[0.744s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/param/burger.yaml
+[0.745s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/param/burger_cam.yaml
+[0.745s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/param/humble/burger.yaml
+[0.745s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/param/humble/burger_cam.yaml
+[0.745s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/param/humble/waffle.yaml
+[0.745s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/param/humble/waffle_pi.yaml
+[0.747s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/param/waffle.yaml
+[0.747s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/param/waffle_pi.yaml
+[0.748s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/rviz/tb3_navigation2.rviz
+[0.748s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/ament_index/resource_index/package_run_dependencies/turtlebot3_navigation2
+[0.748s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/ament_index/resource_index/parent_prefix_path/turtlebot3_navigation2
+[0.748s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/environment/ament_prefix_path.sh
+[0.748s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/environment/ament_prefix_path.dsv
+[0.748s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/environment/path.sh
+[0.749s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/environment/path.dsv
+[0.749s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/local_setup.bash
+[0.749s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/local_setup.sh
+[0.751s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/local_setup.zsh
+[0.751s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/local_setup.dsv
+[0.751s] -- Symlinking: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/package.dsv
+[0.777s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/ament_index/resource_index/packages/turtlebot3_navigation2
+[0.777s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/cmake/turtlebot3_navigation2Config.cmake
+[0.777s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/cmake/turtlebot3_navigation2Config-version.cmake
+[0.778s] -- Up-to-date symlink: /home/ubuntu/ros_ws/install/turtlebot3_navigation2/share/turtlebot3_navigation2/package.xml
+[0.813s] Invoked command in '/home/ubuntu/ros_ws/build/turtlebot3_navigation2' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --install /home/ubuntu/ros_ws/build/turtlebot3_navigation2

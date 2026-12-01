@@ -1,0 +1,28 @@
+running develop
+running egg_info
+writing view_robot_pkg.egg-info/PKG-INFO
+writing dependency_links to view_robot_pkg.egg-info/dependency_links.txt
+writing requirements to view_robot_pkg.egg-info/requires.txt
+writing top-level names to view_robot_pkg.egg-info/top_level.txt
+reading manifest file 'view_robot_pkg.egg-info/SOURCES.txt'
+writing manifest file 'view_robot_pkg.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/ubuntu/ros_ws/install/view_robot_pkg/lib/python3.12/site-packages/view-robot-pkg.egg-link (link to .)
+
+Installed /home/ubuntu/ros_ws/build/view_robot_pkg
+running symlink_data
+symbolically linking /home/ubuntu/ros_ws/build/view_robot_pkg/resource/view_robot_pkg -> /home/ubuntu/ros_ws/install/view_robot_pkg/share/ament_index/resource_index/packages
+symbolically linking /home/ubuntu/ros_ws/build/view_robot_pkg/package.xml -> /home/ubuntu/ros_ws/install/view_robot_pkg/share/view_robot_pkg
+symbolically linking /home/ubuntu/ros_ws/build/view_robot_pkg/launch/view_robot.launch -> /home/ubuntu/ros_ws/install/view_robot_pkg/share/view_robot_pkg/launch
+symbolically linking /home/ubuntu/ros_ws/build/view_robot_pkg/urdf/robot_description.urdf -> /home/ubuntu/ros_ws/install/view_robot_pkg/share/view_robot_pkg/urdf
+symbolically linking /home/ubuntu/ros_ws/build/view_robot_pkg/rviz/default_view.rviz -> /home/ubuntu/ros_ws/install/view_robot_pkg/share/view_robot_pkg/rviz
+symbolically linking /home/ubuntu/ros_ws/build/view_robot_pkg/meshes/temp_Link.STL -> /home/ubuntu/ros_ws/install/view_robot_pkg/share/view_robot_pkg/meshes
+symbolically linking /home/ubuntu/ros_ws/build/view_robot_pkg/meshes/rigth_scatter_wheel_link.STL -> /home/ubuntu/ros_ws/install/view_robot_pkg/share/view_robot_pkg/meshes
+symbolically linking /home/ubuntu/ros_ws/build/view_robot_pkg/meshes/left_wheel_link.STL -> /home/ubuntu/ros_ws/install/view_robot_pkg/share/view_robot_pkg/meshes
+symbolically linking /home/ubuntu/ros_ws/build/view_robot_pkg/meshes/IMU_link.STL -> /home/ubuntu/ros_ws/install/view_robot_pkg/share/view_robot_pkg/meshes
+symbolically linking /home/ubuntu/ros_ws/build/view_robot_pkg/meshes/left_scatter_wheel_link.STL -> /home/ubuntu/ros_ws/install/view_robot_pkg/share/view_robot_pkg/meshes
+symbolically linking /home/ubuntu/ros_ws/build/view_robot_pkg/meshes/hum_Link.STL -> /home/ubuntu/ros_ws/install/view_robot_pkg/share/view_robot_pkg/meshes
+symbolically linking /home/ubuntu/ros_ws/build/view_robot_pkg/meshes/rigth_wheel_link.STL -> /home/ubuntu/ros_ws/install/view_robot_pkg/share/view_robot_pkg/meshes
+symbolically linking /home/ubuntu/ros_ws/build/view_robot_pkg/meshes/lidar_Link.STL -> /home/ubuntu/ros_ws/install/view_robot_pkg/share/view_robot_pkg/meshes
+symbolically linking /home/ubuntu/ros_ws/build/view_robot_pkg/meshes/chasis_link.STL -> /home/ubuntu/ros_ws/install/view_robot_pkg/share/view_robot_pkg/meshes
+symbolically linking /home/ubuntu/ros_ws/build/view_robot_pkg/meshes/oak_Link.STL -> /home/ubuntu/ros_ws/install/view_robot_pkg/share/view_robot_pkg/meshes

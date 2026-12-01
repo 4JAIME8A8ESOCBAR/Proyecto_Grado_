@@ -1,0 +1,44 @@
+# =============================================================================
+# Parametros de oak_d_detect (nodo posture_detector)
+# Edita y vuelve a lanzar: ros2 launch oak_d_detect oak_d_detect.launch.py
+# =============================================================================
+/**:
+  ros__parameters:
+    # Ruta al .blob. Vacio ('') = usa models/best.blob del propio paquete.
+    model_blob: ""
+
+    # Clases del modelo, EN EL ORDEN con que se entreno (0, 1, ...).
+    class_names: ["standing", "lying"]
+
+    # Umbrales de la deteccion (YOLO)
+    confidence_threshold: 0.5
+    iou_threshold: 0.45
+
+    # Entrada del modelo. Debe coincidir con como se compilo best.blob.
+    input_size: 640
+    input_type: "BGR888p"      # si no detecta bien, prueba "RGB888p"
+    resize_mode: "CROP"        # CROP | LETTERBOX | STRETCH (como encuadra el 640x640)
+    undistort: true            # rectificar la RGB: mejora la alineacion con la profundidad
+
+    # Ritmo de trabajo
+    fps: 15.0
+    # fps del estereo (profundidad). Medido en esta OAK-D (RVC2):
+    #   30 fps -> la red da ~6.4 fps ; 10 fps -> ~7.0 fps
+    # La profundidad solo se lee una vez por deteccion (~7 Hz), asi que 10 Hz
+    # sobra y ahorra ~2/3 del ancho de banda USB + VPU + calor. No bajes a 5:
+    # iria por debajo del ritmo de deteccion y reusarias frames viejos.
+    stereo_fps: 10.0
+
+    # Filtro de distancia valida (metros). Descarta ruido estereo.
+    min_distance: 0.3
+    max_distance: 6.0
+
+    # Ventana (px) alrededor del centro de la caja para la mediana de profundidad.
+    depth_roi_radius: 4
+
+    # FOV aproximado de la camara RGB de la OAK-D (solo para calcular x,y).
+    horizontal_fov_deg: 69.0
+    vertical_fov_deg: 54.0
+
+    # Publicar imagen con las cajas dibujadas en /oak/rgb/image_annotated
+    publish_image: true

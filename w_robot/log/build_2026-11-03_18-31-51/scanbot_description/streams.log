@@ -1,0 +1,39 @@
+[0.627s] Invoking command in '/home/ubuntu/ros_ws/build/scanbot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ubuntu/ros_ws/install/view_robot_pkg:/home/ubuntu/ros_ws/install/my_robot_bringup:/opt/ros/jazzy /usr/bin/cmake /home/ubuntu/ros_ws/src/scanbot_description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/ubuntu/ros_ws/install/scanbot_description
+[0.643s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.837s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.960s] -- Configuring done (0.3s)
+[0.966s] -- Generating done (0.0s)
+[0.968s] -- Build files have been written to: /home/ubuntu/ros_ws/build/scanbot_description
+[0.972s] Invoked command in '/home/ubuntu/ros_ws/build/scanbot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ubuntu/ros_ws/install/view_robot_pkg:/home/ubuntu/ros_ws/install/my_robot_bringup:/opt/ros/jazzy /usr/bin/cmake /home/ubuntu/ros_ws/src/scanbot_description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/ubuntu/ros_ws/install/scanbot_description
+[0.973s] Invoking command in '/home/ubuntu/ros_ws/build/scanbot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ubuntu/ros_ws/install/view_robot_pkg:/home/ubuntu/ros_ws/install/my_robot_bringup:/opt/ros/jazzy /usr/bin/cmake --build /home/ubuntu/ros_ws/build/scanbot_description -- -j16 -l16
+[1.032s] Invoked command in '/home/ubuntu/ros_ws/build/scanbot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ubuntu/ros_ws/install/view_robot_pkg:/home/ubuntu/ros_ws/install/my_robot_bringup:/opt/ros/jazzy /usr/bin/cmake --build /home/ubuntu/ros_ws/build/scanbot_description -- -j16 -l16
+[1.033s] Invoking command in '/home/ubuntu/ros_ws/build/scanbot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ubuntu/ros_ws/install/view_robot_pkg:/home/ubuntu/ros_ws/install/my_robot_bringup:/opt/ros/jazzy /usr/bin/cmake --install /home/ubuntu/ros_ws/build/scanbot_description
+[1.046s] -- Install configuration: ""
+[1.047s] -- Execute custom install script
+[1.047s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/urdf/scanbot_description.csv
+[1.062s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/urdf/scanbot_description.urdf.xacro
+[1.079s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/meshes/Left_Gear_link.STL
+[1.096s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/meshes/Left_Scatter_Gear_link.STL
+[1.113s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/meshes/Right_Gear_link.STL
+[1.128s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/meshes/Right_Scatter_Gear_link.STL
+[1.142s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/meshes/base_link.STL
+[1.159s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/launch/display.launch.py
+[1.173s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/launch/gazebo.launch
+[1.188s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/rviz/scanbot.rviz
+[1.202s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/config/joint_names_ScanBot__f.yaml
+[1.216s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/ament_index/resource_index/package_run_dependencies/scanbot_description
+[1.233s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/ament_index/resource_index/parent_prefix_path/scanbot_description
+[1.249s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/environment/ament_prefix_path.sh
+[1.272s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/environment/ament_prefix_path.dsv
+[1.285s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/environment/path.sh
+[1.305s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/environment/path.dsv
+[1.318s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/local_setup.bash
+[1.331s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/local_setup.sh
+[1.344s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/local_setup.zsh
+[1.357s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/local_setup.dsv
+[1.371s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/package.dsv
+[1.383s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/ament_index/resource_index/packages/scanbot_description
+[1.396s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/cmake/scanbot_descriptionConfig.cmake
+[1.410s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/cmake/scanbot_descriptionConfig-version.cmake
+[1.423s] -- Symlinking: /home/ubuntu/ros_ws/install/scanbot_description/share/scanbot_description/package.xml
+[1.438s] Invoked command in '/home/ubuntu/ros_ws/build/scanbot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ubuntu/ros_ws/install/view_robot_pkg:/home/ubuntu/ros_ws/install/my_robot_bringup:/opt/ros/jazzy /usr/bin/cmake --install /home/ubuntu/ros_ws/build/scanbot_description

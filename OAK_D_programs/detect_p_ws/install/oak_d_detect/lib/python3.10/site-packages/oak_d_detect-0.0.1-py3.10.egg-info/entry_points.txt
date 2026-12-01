@@ -1,0 +1,2 @@
+[console_scripts]
+posture_detector = oak_d_detect.posture_detector:main

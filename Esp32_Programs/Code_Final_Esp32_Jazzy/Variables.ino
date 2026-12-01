@@ -1,7 +1,7 @@
 /*
  Variables Velocidad angular (Filtradas)
 rpmR_f
-rpmL
+rpmL_f
 # Velocidad Lineal Ruedas
 vR
 vL
@@ -28,17 +28,17 @@ Linea 1083
 
 ====RESUMEN DE CÓDIGO====
 Delcaración librerias
-38
+39
 Declaraciónes de variables
-328
+329
 Creación de operadores modulos
-838
+869
 SETUP
-911
+943
 MAIN CONTROL LOOP
-1271
+1335
 LOOP
-1353
+1415
 
 
 */

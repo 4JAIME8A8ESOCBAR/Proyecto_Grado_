@@ -1,0 +1,62 @@
+ekf_filter_node:
+  ros__parameters:
+    # Filtro de Kalman Extendido (EKF) - robot diferencial
+    # Fusiona /odom (odometria por encoders) + /imu (MPU6050) y publica la odometria corregida para el SLAM.
+
+    frequency: 30.0 # Frecuencia de actualización del filtro
+    sensor_timeout: 0.25 # Tiempo de espera para los sensores antes de considerarlos inactivos
+
+    two_d_mode: true # Modo 2D
+    publish_tf: true # Publica la transformación entre los marcos de referencia
+
+    transform_time_offset: 0.0 # Tiempo de compensación para la transformación
+    transform_timeout: 0.10 # Tiempo de espera para la transformación
+
+    print_diagnostics: true # Imprime información de diagnóstico en la consola
+    debug: false # Modo de depuración
+
+    map_frame: map # Marco de referencia del mapa
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom
+    
+    odom0: /odom 
+    imu0: /imu 
+    output0: /odom 
+
+    # =========================
+    # ODOM CONFIG
+    # =========================
+
+    odom0_config: [
+      true,  true,  true,    # x, y, z
+      false, false, true,    # roll, pitch, yaw
+      true,  true, false,   # vx, vy, vz
+      false, false, true,    # vroll, vpitch, vyaw
+      false, false, false    # ax, ay, az
+    ]
+    odom0_pose_rejection_threshold: 2.0
+    odom0_twist_rejection_threshold: 1.0
+    odom0_nodelay: false
+    odom0_queue_size: 10
+    odom0_differential: true
+    odom0_relative: false
+
+    # =========================
+    # IMU CONFIG
+    # =========================
+
+    imu0_config: [
+      false, false, false,
+      false, false, true,
+      false, false, false,
+      false, false, true,
+      false, false, false
+    ]
+
+    imu0_queue_size: 20 # Tamaño de la cola de mensajes del IMU
+    imu0_differential: false # Modo diferencial
+    imu0_relative: false # Modo relativo
+    imu0_remove_gravit  ational_acceleration: true # Elimina la aceleración gravitacional de los datos del IMU
+
+    print_diagnostics: true # Imprime información de diagnóstico en la consola
