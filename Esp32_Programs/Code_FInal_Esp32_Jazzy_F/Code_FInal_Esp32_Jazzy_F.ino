@@ -165,21 +165,21 @@ float rpmL = 0.0;
 float rpmR_f = 0.0;
 float rpmL_f = 0.0;
 
-float alphaRPM = 0.10f;  // Aumentado de 0.15: filtro más responsivo reduce integral windup
+float alphaRPM = 0.15f;  // Aumentado de 0.15: filtro más responsivo reduce integral windup
 
 float dt;
 
 // ======================================================
 // PID
 // ======================================================
-  
-float kpR = 0.18; //0.8;
-float kiR = 0.08; //0.4;
-float kdR = 0.015; //0.08;
 
-float kpL = 0.18; //0.8;   // empieza bajo porque el izquierdo vibra
-float kiL = 0.08; //0.4;
-float kdL = 0.015; //0.07;   // más derivativo para frenar la oscilación
+float kpR = 0.68;   //0.8;
+float kiR = 0.58;   //0.4;
+float kdR = 0.515;  //0.08;
+
+float kpL = 0.18;   //0.8;   // empieza bajo porque el izquierdo vibra
+float kiL = 0.08;   //0.4;
+float kdL = 0.015;  //0.07;   // más derivativo para frenar la oscilación
 
 float eR = 0;
 float eL = 0;
@@ -187,7 +187,7 @@ float eL = 0;
 float eR_prev = 0;
 float eL_prev = 0;
 
-float iR = 0; 
+float iR = 0;
 float iL = 0;
 
 int pwmR = 0;
@@ -203,7 +203,7 @@ unsigned long prev_T;
 // ======================================================
 
 const int MAX_PWM = 220;
-const int MIN_PWM = 20;  // Aumentado para vencer fricción estática de la reductora al instante
+const int MIN_PWM = 30;  // Aumentado para vencer fricción estática de la reductora al instante
 
 // ======================================================
 // RAMP
@@ -1075,7 +1075,7 @@ void robotControlLoop() {
 
   static unsigned long lastControlMicros = 0;
   unsigned long curr_T = micros();
-  
+
   // Inicializar la primera vez para evitar saltos extraños de dt
   if (lastControlMicros == 0) {
     lastControlMicros = curr_T;
@@ -1086,8 +1086,8 @@ void robotControlLoop() {
 
   // Ejecutar estrictamente cada 20,000 microsegundos (20 ms = 50 Hz)
   if (elapsed < 20000UL) return;
-  
-  float dt = elapsed / 1000000.0f; // Será exactamente ~0.02s
+
+  float dt = elapsed / 1000000.0f;  // Será exactamente ~0.02s
   lastControlMicros = curr_T;
 
   // Protección de dt contra saltos imprevistos
@@ -1135,12 +1135,13 @@ void robotControlLoop() {
 
   long deltaL = currentL - prevL;
   prevL = currentL;
-  
+
 
   if (INVERT_ENC_RIGHT) deltaR = -deltaR;
   if (INVERT_ENC_LEFT) deltaL = -deltaL;
   // FILTRO DE RUIDO: descartar saltos imposibles en 20 ms
-  const long MAX_DELTA = 500;
+  //const long MAX_DELTA = 500;
+  long MAX_DELTA = (long)(12000.0f * dt);
   if (abs(deltaL) > MAX_DELTA) deltaL = 0;
   if (abs(deltaR) > MAX_DELTA) deltaR = 0;
   // RPM
@@ -1168,17 +1169,15 @@ void robotControlLoop() {
     pwmR = 0;
     iR = 0.0f;
     eR_prev = 0.0f;
-  } 
-  else 
-  {
+  } else {
     eR = smoothTargetR - rpmR_f;
-    if (abs(eR) < 5.0f) {          // 2 RPM de tolerancia (ajustable)
+    if (abs(eR) < 1.0f) {  // 2 RPM de tolerancia (ajustable)
       pwmR = 0;
-      iR = 0.0f;                   // evita que la integral acumule basura
+      iR = 0.0f;  // evita que la integral acumule basura
       eR_prev = eR;
     } else {
       iR += eR * dt;
-      iR = constrain(iR, -120, 120);
+      iR = constrain(iR, -130, 130);
 
       float dR = (eR - eR_prev) / dt;
       eR_prev = eR;
@@ -1195,17 +1194,15 @@ void robotControlLoop() {
     pwmL = 0;
     iL = 0.0f;
     eL_prev = 0.0f;
-  } 
-  else 
-  {
+  } else {
     eL = smoothTargetL - rpmL_f;
-    if (abs(eL) < 5.0f) {
+    if (abs(eL) < 1.0f) {
       pwmL = 0;
       iL = 0.0f;
       eL_prev = eL;
     } else {
       iL += eL * dt;
-      iL = constrain(iL, -120, 120);
+      iL = constrain(iL, -130, 130);
 
       float dL = (eL - eL_prev) / dt;
       eL_prev = eL;
@@ -1481,8 +1478,6 @@ void robotControlLoop() {
   joint_eff_storage[1] = (double)pwmR;
 
   rcl_publish(&pub_joint_states, &joint_states_msg, NULL);
-  
-
 }
 
 // ======================================================
