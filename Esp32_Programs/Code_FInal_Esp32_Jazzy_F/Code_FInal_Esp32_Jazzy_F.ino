@@ -173,13 +173,13 @@ float dt;
 // PID
 // ======================================================
 
-float kpR = 0.68;   //0.8;
-float kiR = 0.58;   //0.4;
-float kdR = 0.515;  //0.08;
+float kpR = 1.08;   //0.8;
+float kiR = 0.78;   //0.4;
+float kdR = 0.025;  //0.08;
 
-float kpL = 0.18;   //0.8;   // empieza bajo porque el izquierdo vibra
-float kiL = 0.08;   //0.4;
-float kdL = 0.015;  //0.07;   // más derivativo para frenar la oscilación
+float kpL = 1.08;   //0.8;   // empieza bajo porque el izquierdo vibra
+float kiL = 0.78;   //0.4;
+float kdL = 0.025;  //0.07;   // más derivativo para frenar la oscilación
 
 float eR = 0;
 float eL = 0;
@@ -440,8 +440,8 @@ void cmdVelCallback(const void *msgin) {
   float angular =
     constrain(
       msg->angular.z,
-      -2.5,
-      2.5);
+      -5.0,
+      5.0);
 
   float vR =
     linear + (WHEEL_BASE / 2.0) * angular;
@@ -1177,7 +1177,7 @@ void robotControlLoop() {
       eR_prev = eR;
     } else {
       iR += eR * dt;
-      iR = constrain(iR, -130, 130);
+      iR = constrain(iR, -120, 120);
 
       float dR = (eR - eR_prev) / dt;
       eR_prev = eR;
@@ -1202,7 +1202,7 @@ void robotControlLoop() {
       eL_prev = eL;
     } else {
       iL += eL * dt;
-      iL = constrain(iL, -130, 130);
+      iL = constrain(iL, -120, 120);
 
       float dL = (eL - eL_prev) / dt;
       eL_prev = eL;
