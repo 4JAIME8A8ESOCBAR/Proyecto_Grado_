@@ -173,3 +173,41 @@ Notas para la Pi 5:
   salida (~1 ms/frame), así que va sobradísima; el techo de ~7 fps lo pone la
   cámara, no el host.
 * `stereo_fps: 10` (por defecto) es la configuración recomendada en la Pi 5.
+
+## 10. Integracion con RViz2 (figura de la persona detectada)
+
+Mientras el robot mapea (SLAM_toolbox, frame `/map` / `base_link`), el nodo
+`oak_d_detect` detecta a la persona y **publica una figura en RViz2** para que el
+robot "vea" donde esta ella.
+
+* **Topico nuevo:** `/oak/person_marker` (`visualization_msgs/MarkerArray`).
+* **Frame del marker:** `base_link` (configurable con `marker_frame`).
+* **Figura:** esfera (`Marker.SPHERE`) de radio `marker_radius` (0.1 m); verde =
+  `standing`, azul = `lying`.
+* **Criterio de confirmacion (importante):** 4 detecciones consecutivas con la
+  misma distancia, dentro de `[-person_dist_tol, +person_dist_tol]` (default
+  ±0.05 m). **Hasta cumplirse, no se publica la figura.**
+
+Flujo:
+
+1. El robot mapea (SLAM_toolbox en `/map`).
+2. El nodo detecta -> publica `/oak/nn/detections` (con `position.z` = distancia).
+3. El nodo aplica el criterio y, si se confirma, publica la figura en
+   `/oak/person_marker`.
+4. RViz2 muestra la figura en el mapa / escena usando el frame `base_link`.
+
+Para verla, abrir el RViz con el config que ya trae el display `Person`:
+
+```bash
+ros2 run rviz2 rviz2 -d /home/andres/Documents/Proyecto_G/robot_ws/src/scanbot_description/rviz/scanbot_person.rviz
+```
+
+o agregar manualmente en RViz2: add Display → Type `rviz_default_plugins/Marker`,
+Topic `/oak/person_marker`, Frame `base_link`.
+
+Nuevos parametros (ver §6):
+
+* `person_confirm_frames: 4`  → cuantas detecciones consecutivas se exigen
+* `person_dist_tol: 0.05`      → tolerancia (m) de estabilidad
+* `marker_frame: base_link`   → frame de la figura en RViz
+* `marker_radius: 0.1`         → radio de la figura (m)

@@ -173,12 +173,12 @@ float dt;
 // PID
 // ======================================================
 
-float kpR = 1.08;   //0.8;
-float kiR = 0.78;   //0.4;
+float kpR = 1.78;   //0.8;
+float kiR = 0.88;   //0.4;
 float kdR = 0.025;  //0.08;
 
-float kpL = 1.08;   //0.8;   // empieza bajo porque el izquierdo vibra
-float kiL = 0.78;   //0.4;
+float kpL = 1.88;   //0.8;   // empieza bajo porque el izquierdo vibra
+float kiL = 0.88;   //0.4;
 float kdL = 0.025;  //0.07;   // más derivativo para frenar la oscilación
 
 float eR = 0;
@@ -194,6 +194,9 @@ int pwmR = 0;
 
 
 int pwmL = 0;
+
+float pwmTempR = 0;
+float pwmTemp = 0;
 
 unsigned long lastControl = 0;
 unsigned long prev_T;
@@ -434,14 +437,14 @@ void cmdVelCallback(const void *msgin) {
   float linear =
     constrain(
       msg->linear.x,
-      -0.40,
-      0.40);
+      -0.50,
+      0.50);
 
   float angular =
     constrain(
       msg->angular.z,
-      -5.0,
-      5.0);
+      -4.5,
+      4.5);
 
   float vR =
     linear + (WHEEL_BASE / 2.0) * angular;
@@ -1171,20 +1174,29 @@ void robotControlLoop() {
     eR_prev = 0.0f;
   } else {
     eR = smoothTargetR - rpmR_f;
-    if (abs(eR) < 1.0f) {  // 2 RPM de tolerancia (ajustable)
+    if (abs(eR) < 0.5f) {
       pwmR = 0;
-      iR = 0.0f;  // evita que la integral acumule basura
+      iR = 0.0f;
       eR_prev = eR;
     } else {
-      iR += eR * dt;
-      iR = constrain(iR, -120, 120);
-
       float dR = (eR - eR_prev) / dt;
       eR_prev = eR;
 
-      pwmR = kpR * eR + kiR * iR + kdR * dR;
+      // Calcular salida sin limitar para detectar saturación
+      float pwmTempR = kpR * eR + kiR * iR + kdR * dR;
+
+      // ANTI-WINDUP: si el PID está saturado (pidiendo más de MAX_PWM)
+      // y el error sigue empujando en la misma dirección, NO acumular integral
+      bool satR_pos = (pwmTempR >= (float)MAX_PWM) && (eR > 0.0f);
+      bool satR_neg = (pwmTempR <= (float)(-MAX_PWM)) && (eR < 0.0f);
+
+      if (!satR_pos && !satR_neg) {
+        iR += eR * dt;
+        iR = constrain(iR, -130.0f, 130.0f);
+      }
+
+      pwmR = (int)constrain(pwmTempR, (float)-MAX_PWM, (float)MAX_PWM);
     }
-    // Sin restricción de dirección: permite reversa y giro sobre el eje
   }
 
   // =====================================
@@ -1196,20 +1208,28 @@ void robotControlLoop() {
     eL_prev = 0.0f;
   } else {
     eL = smoothTargetL - rpmL_f;
-    if (abs(eL) < 1.0f) {
+    if (abs(eL) < 0.5f) {
       pwmL = 0;
       iL = 0.0f;
       eL_prev = eL;
     } else {
-      iL += eL * dt;
-      iL = constrain(iL, -120, 120);
-
       float dL = (eL - eL_prev) / dt;
       eL_prev = eL;
 
-      pwmL = kpL * eL + kiL * iL + kdL * dL;
+      // Calcular salida sin limitar para detectar saturación
+      float pwmTempL = kpL * eL + kiL * iL + kdL * dL;
+
+      // ANTI-WINDUP
+      bool satL_pos = (pwmTempL >= (float)MAX_PWM) && (eL > 0.0f);
+      bool satL_neg = (pwmTempL <= (float)(-MAX_PWM)) && (eL < 0.0f);
+
+      if (!satL_pos && !satL_neg) {
+        iL += eL * dt;
+        iL = constrain(iL, -130.0f, 130.0f);
+      }
+
+      pwmL = (int)constrain(pwmTempL, (float)-MAX_PWM, (float)MAX_PWM);
     }
-    // Sin restricción de dirección: permite reversa y giro sobre el eje
   }
 
   pwmR = constrain(pwmR, -MAX_PWM, MAX_PWM);
@@ -1409,9 +1429,9 @@ void robotControlLoop() {
     imu_msg.linear_acceleration_covariance[i] = 0.0;
   }
 
-  imu_msg.orientation_covariance[0] = 0.001;
-  imu_msg.orientation_covariance[4] = 0.001;
-  imu_msg.orientation_covariance[8] = 0.005;
+  imu_msg.orientation_covariance[0] = -1; //0.001;
+  //imu_msg.orientation_covariance[4] = 0.001;
+  //imu_msg.orientation_covariance[8] = 0.005;
 
   imu_msg.angular_velocity_covariance[0] = 0.0001;
   imu_msg.angular_velocity_covariance[4] = 0.0001;

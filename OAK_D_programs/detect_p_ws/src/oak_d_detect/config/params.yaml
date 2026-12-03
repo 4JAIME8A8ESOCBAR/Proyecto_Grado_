@@ -42,3 +42,9 @@
 
     # Publicar imagen con las cajas dibujadas en /oak/rgb/image_annotated
     publish_image: true
+
+    # --- Integracion con RViz2: figura de la persona detectada ---
+    person_confirm_frames: 4   # detecciones consecutivas para confirmar la persona
+    person_dist_tol: 0.05      # tolerancia (m) de estabilidad entre detecciones
+    marker_frame: base_link    # frame de Rviz2 para la figura
+    marker_radius: 0.1         # radio de la figura (m)

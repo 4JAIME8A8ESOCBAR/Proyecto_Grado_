@@ -30,6 +30,8 @@ from ament_index_python.packages import get_package_share_directory
 from rclpy.node import Node
 from sensor_msgs.msg import Image
 from vision_msgs.msg import Detection2D, Detection2DArray, ObjectHypothesisWithPose
+from visualization_msgs.msg import Marker, MarkerArray
+from geometry_msgs.msg import Vector3, ColorRGBA
 
 import depthai as dai
 
@@ -65,6 +67,15 @@ class PostureDetector(Node):
         self.declare_parameter('horizontal_fov_deg', 69.0) # FOV aprox. de la RGB
         self.declare_parameter('vertical_fov_deg', 54.0)
         self.declare_parameter('publish_image', True)      # publicar imagen con cajas
+        # --- integracion con RViz2: figura de la persona detectada ---
+        self.declare_parameter('person_confirm_frames', 4)   # detecciones consecutivas para confirmar
+        self.declare_parameter('person_dist_tol', 0.05)     # tolerancia (m) de estabilidad
+        self.declare_parameter('marker_frame', 'base_link') # frame de RViz2 para la figura
+        self.declare_parameter('marker_radius', 0.1)        # radio de la figura (m)
+        self.person_confirm_frames = int(self.get_parameter('person_confirm_frames').value)
+        self.person_dist_tol = float(self.get_parameter('person_dist_tol').value)
+        self.marker_frame = str(self.get_parameter('marker_frame').value)
+        self.marker_radius = float(self.get_parameter('marker_radius').value)
 
         self.class_names = list(self.get_parameter('class_names').value)
         self.conf_thr = float(self.get_parameter('confidence_threshold').value)
@@ -94,6 +105,12 @@ class PostureDetector(Node):
         self.pub_img = None
         if self.publish_image:
             self.pub_img = self.create_publisher(Image, '/oak/rgb/image_annotated', 10)
+        # Visualizacion en RViz2: figura de la persona detectada.
+        self.pub_marker = self.create_publisher(MarkerArray, '/oak/person_marker', 10)
+        # Estado de estabilidad de la deteccion personal (criterio Rviz2).
+        self.stable_dist = None   # distancia actual confirmada (m)
+        self.stable_n = 0         # cuantas detecciones consecutivas estan estables
+        self.stable_det = None   # deteccion (dict) de la persona actual
 
         # ------------------------- modelo + pipeline -----------------------
         self.blob_path = self._resolve_blob()
@@ -356,6 +373,49 @@ class PostureDetector(Node):
             return None
         return float(np.median(valid)) / 1000.0   # mm -> m
 
+    # ------------------------------------------------------------ visualization
+    def _publish_marker(self, label, dist):
+        """Publica la figura de la persona detectada en RViz2 (topico /oak/person_marker).
+
+        La figura es una esfera pequena (marker_radius) en el frame indicado por
+        marker_frame, posicionada en la distancia calculada desde el robot.
+        """
+        marker = Marker()
+        marker.header.frame_id = self.marker_frame
+        marker.header.stamp = self.get_clock().now().to_msg()
+        marker.ns = 'person'
+        marker.id = 1
+        marker.type = Marker.SPHERE
+        marker.action = Marker.ADD
+        marker.pose.position.x = 0.0
+        marker.pose.position.y = 0.0
+        marker.pose.position.z = float(dist)
+        marker.scale = Vector3(x=self.marker_radius, y=self.marker_radius, z=self.marker_radius)
+        color = ColorRGBA(r=0.0, g=0.0, b=0.0, a=0.9)
+        if str(label) == 'standing':
+            color.g = 1.0
+        elif str(label) == 'lying':
+            color.b = 1.0
+        marker.color = color
+        arr = MarkerArray()
+        arr.markers.append(marker)
+        self.pub_marker.publish(arr)
+        self.get_logger().info(f'Persona detectada (estabilizada) -> {label} a {dist:.2f} m',
+                               throttle_duration_sec=1.0)
+
+    def _publish_marker_clear(self):
+        """Elimina la figura cuando no hay persona confirmada."""
+        marker = Marker()
+        marker.header.frame_id = self.marker_frame
+        marker.header.stamp = self.get_clock().now().to_msg()
+        marker.ns = 'person'
+        marker.id = 1
+        marker.type = Marker.SPHERE
+        marker.action = Marker.DELETE
+        arr = MarkerArray()
+        arr.markers.append(marker)
+        self.pub_marker.publish(arr)
+
     # -------------------------------------------------------------- publish
     def _to_imgmsg(self, img, header):
         """Convierte un numpy uint8 BGR (H,W,3) en sensor_msgs/Image.
@@ -435,6 +495,40 @@ class PostureDetector(Node):
 
         if annotated is not None and self.pub_img is not None:
             self.pub_img.publish(self._to_imgmsg(annotated, msg.header))
+
+        # --------------------- integracion RViz2: persona confirmada ------
+        # Criterio: 4 detecciones consecutivas con la misma distancia
+        # (en rango -person_dist_tol .. +person_dist_tol). Hasta que no se
+        # confirme, NO se publica la figura en Rviz2.
+        best_det = None
+        best_dist = None
+        for det in detections:
+            x1, y1, x2, y2 = det['bbox']
+            u = (x1 + x2) / 2.0
+            v = (y1 + y2) / 2.0
+            dist = self._distance_at(u, v)
+            if dist is None or not (self.min_dist < dist < self.max_dist):
+                continue
+            if best_det is None or det['score'] > best_det['score']:
+                best_det, best_dist = det, dist
+
+        if best_det is None:
+            # no hay persona valida -> limpiar
+            if self.stable_n > 0 or self.stable_dist is not None:
+                self.stable_n = 0
+                self.stable_dist = None
+                self.stable_det = None
+                self._publish_marker_clear()
+        else:
+            dist_now = best_dist
+            if self.stable_n == 0 or abs(dist_now - self.stable_dist) > self.person_dist_tol:
+                self.stable_n = 1
+                self.stable_dist = dist_now
+            else:
+                self.stable_n += 1
+            self.stable_det = best_det
+            if self.stable_n >= int(self.person_confirm_frames):
+                self._publish_marker(str(best_det['class_id']), dist_now)
 
     # ------------------------------------------------------------- shutdown
     def destroy_node(self):
