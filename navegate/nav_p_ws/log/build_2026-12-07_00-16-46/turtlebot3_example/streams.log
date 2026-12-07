@@ -1,0 +1,93 @@
+[3.089s] Invoking command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/turtlebot3/turtlebot3_example': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/turtlebot3_example build --build-base /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build install --record /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/install.log --install-scripts $base/lib/turtlebot3_example --single-version-externally-managed install_data
+[3.628s] /home/andres/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+[3.628s]   warnings.warn(msg)
+[3.745s] /home/andres/.local/lib/python3.10/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+[3.746s] !!
+[3.746s] 
+[3.746s]         ********************************************************************************
+[3.746s]         Please consider removing the following classifiers in favor of a SPDX license expression:
+[3.746s] 
+[3.746s]         License :: OSI Approved :: Apache Software License
+[3.746s] 
+[3.747s]         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+[3.747s]         ********************************************************************************
+[3.747s] 
+[3.747s] !!
+[3.747s]   self._finalize_license_expression()
+[3.952s] running egg_info
+[3.992s] creating ../../../build/turtlebot3_example/turtlebot3_example.egg-info
+[3.994s] writing ../../../build/turtlebot3_example/turtlebot3_example.egg-info/PKG-INFO
+[3.994s] writing dependency_links to ../../../build/turtlebot3_example/turtlebot3_example.egg-info/dependency_links.txt
+[3.994s] writing entry points to ../../../build/turtlebot3_example/turtlebot3_example.egg-info/entry_points.txt
+[3.995s] writing requirements to ../../../build/turtlebot3_example/turtlebot3_example.egg-info/requires.txt
+[3.995s] writing top-level names to ../../../build/turtlebot3_example/turtlebot3_example.egg-info/top_level.txt
+[3.998s] writing manifest file '../../../build/turtlebot3_example/turtlebot3_example.egg-info/SOURCES.txt'
+[4.097s] reading manifest file '../../../build/turtlebot3_example/turtlebot3_example.egg-info/SOURCES.txt'
+[4.100s] writing manifest file '../../../build/turtlebot3_example/turtlebot3_example.egg-info/SOURCES.txt'
+[4.101s] running build
+[4.101s] running build_py
+[4.102s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example
+[4.103s] copying turtlebot3_example/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example
+[4.103s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_interactive_marker
+[4.103s] copying turtlebot3_example/turtlebot3_interactive_marker/turtlebot3_interactive_marker.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_interactive_marker
+[4.104s] copying turtlebot3_example/turtlebot3_interactive_marker/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_interactive_marker
+[4.105s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_absolute_move
+[4.106s] copying turtlebot3_example/turtlebot3_absolute_move/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_absolute_move
+[4.106s] copying turtlebot3_example/turtlebot3_absolute_move/turtlebot3_absolute_move.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_absolute_move
+[4.108s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_relative_move
+[4.109s] copying turtlebot3_example/turtlebot3_relative_move/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_relative_move
+[4.110s] copying turtlebot3_example/turtlebot3_relative_move/turtlebot3_relative_move.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_relative_move
+[4.111s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_obstacle_detection
+[4.112s] copying turtlebot3_example/turtlebot3_obstacle_detection/turtlebot3_obstacle_detection.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_obstacle_detection
+[4.113s] copying turtlebot3_example/turtlebot3_obstacle_detection/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_obstacle_detection
+[4.115s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_patrol
+[4.115s] copying turtlebot3_example/turtlebot3_patrol/turtlebot3_patrol_client.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_patrol
+[4.117s] copying turtlebot3_example/turtlebot3_patrol/turtlebot3_patrol_server.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_patrol
+[4.117s] copying turtlebot3_example/turtlebot3_patrol/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_patrol
+[4.121s] running install
+[4.131s] running install_lib
+[4.184s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example
+[4.184s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_interactive_marker
+[4.186s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_interactive_marker/turtlebot3_interactive_marker.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_interactive_marker
+[4.189s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_interactive_marker/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_interactive_marker
+[4.189s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_absolute_move
+[4.190s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_absolute_move/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_absolute_move
+[4.190s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_absolute_move/turtlebot3_absolute_move.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_absolute_move
+[4.190s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_relative_move
+[4.190s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_relative_move/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_relative_move
+[4.190s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_relative_move/turtlebot3_relative_move.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_relative_move
+[4.192s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_obstacle_detection
+[4.192s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_obstacle_detection/turtlebot3_obstacle_detection.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_obstacle_detection
+[4.195s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_obstacle_detection/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_obstacle_detection
+[4.196s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example
+[4.196s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_patrol
+[4.196s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_patrol/turtlebot3_patrol_client.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_patrol
+[4.196s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_patrol/turtlebot3_patrol_server.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_patrol
+[4.196s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build/lib/turtlebot3_example/turtlebot3_patrol/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_patrol
+[4.201s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_interactive_marker/turtlebot3_interactive_marker.py to turtlebot3_interactive_marker.cpython-310.pyc
+[4.202s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_interactive_marker/__init__.py to __init__.cpython-310.pyc
+[4.205s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_absolute_move/__init__.py to __init__.cpython-310.pyc
+[4.205s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_absolute_move/turtlebot3_absolute_move.py to turtlebot3_absolute_move.cpython-310.pyc
+[4.211s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_relative_move/__init__.py to __init__.cpython-310.pyc
+[4.211s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_relative_move/turtlebot3_relative_move.py to turtlebot3_relative_move.cpython-310.pyc
+[4.216s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_obstacle_detection/turtlebot3_obstacle_detection.py to turtlebot3_obstacle_detection.cpython-310.pyc
+[4.218s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_obstacle_detection/__init__.py to __init__.cpython-310.pyc
+[4.219s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/__init__.py to __init__.cpython-310.pyc
+[4.222s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_patrol/turtlebot3_patrol_client.py to turtlebot3_patrol_client.cpython-310.pyc
+[4.223s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_patrol/turtlebot3_patrol_server.py to turtlebot3_patrol_server.cpython-310.pyc
+[4.230s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example/turtlebot3_patrol/__init__.py to __init__.cpython-310.pyc
+[4.230s] running install_data
+[4.231s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/share/ament_index/resource_index/packages
+[4.231s] copying resource/turtlebot3_example -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/share/ament_index/resource_index/packages
+[4.231s] copying package.xml -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/share/turtlebot3_example
+[4.231s] running install_egg_info
+[4.280s] Copying ../../../build/turtlebot3_example/turtlebot3_example.egg-info to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages/turtlebot3_example-2.3.7-py3.10.egg-info
+[4.283s] running install_scripts
+[4.376s] Installing turtlebot3_absolute_move script to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/turtlebot3_example
+[4.379s] Installing turtlebot3_interactive_marker script to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/turtlebot3_example
+[4.379s] Installing turtlebot3_obstacle_detection script to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/turtlebot3_example
+[4.380s] Installing turtlebot3_patrol_client script to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/turtlebot3_example
+[4.382s] Installing turtlebot3_patrol_server script to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/turtlebot3_example
+[4.382s] Installing turtlebot3_relative_move script to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/turtlebot3_example
+[4.386s] writing list of installed files to '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/install.log'
+[4.535s] Invoked command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/turtlebot3/turtlebot3_example' returned '0': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_example/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/turtlebot3_example build --build-base /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/build install --record /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_example/install.log --install-scripts $base/lib/turtlebot3_example --single-version-externally-managed install_data

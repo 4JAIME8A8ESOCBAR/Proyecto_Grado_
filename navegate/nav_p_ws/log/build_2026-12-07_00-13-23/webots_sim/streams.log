@@ -1,0 +1,37 @@
+[1.121s] Invoking command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/webots_sim': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/webots_sim build --build-base /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/build install --record /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/install.log --install-scripts $base/lib/webots_sim --single-version-externally-managed install_data
+[1.421s] running egg_info
+[1.440s] creating ../../build/webots_sim/webots_sim.egg-info
+[1.440s] writing ../../build/webots_sim/webots_sim.egg-info/PKG-INFO
+[1.440s] writing dependency_links to ../../build/webots_sim/webots_sim.egg-info/dependency_links.txt
+[1.441s] writing entry points to ../../build/webots_sim/webots_sim.egg-info/entry_points.txt
+[1.441s] writing requirements to ../../build/webots_sim/webots_sim.egg-info/requires.txt
+[1.441s] writing top-level names to ../../build/webots_sim/webots_sim.egg-info/top_level.txt
+[1.441s] writing manifest file '../../build/webots_sim/webots_sim.egg-info/SOURCES.txt'
+[1.483s] reading manifest file '../../build/webots_sim/webots_sim.egg-info/SOURCES.txt'
+[1.484s] writing manifest file '../../build/webots_sim/webots_sim.egg-info/SOURCES.txt'
+[1.484s] running build
+[1.484s] running build_py
+[1.484s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/build/lib/webots_sim
+[1.484s] copying webots_sim/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/build/lib/webots_sim
+[1.485s] copying webots_sim/navigator.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/build/lib/webots_sim
+[1.485s] running install
+[1.489s] running install_lib
+[1.509s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/python3.10/site-packages/webots_sim
+[1.509s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/build/lib/webots_sim/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/python3.10/site-packages/webots_sim
+[1.509s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/build/lib/webots_sim/navigator.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/python3.10/site-packages/webots_sim
+[1.509s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/python3.10/site-packages/webots_sim/__init__.py to __init__.cpython-310.pyc
+[1.510s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/python3.10/site-packages/webots_sim/navigator.py to navigator.cpython-310.pyc
+[1.510s] running install_data
+[1.510s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/share/ament_index/resource_index/packages
+[1.511s] copying resource/webots_sim -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/share/ament_index/resource_index/packages
+[1.511s] copying package.xml -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/share/webots_sim
+[1.511s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/share/webots_sim/launch
+[1.511s] copying launch/webots_sim.launch.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/share/webots_sim/launch
+[1.511s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/share/webots_sim/worlds
+[1.511s] copying worlds/potential_field_world.wbt -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/share/webots_sim/worlds
+[1.512s] running install_egg_info
+[1.532s] Copying ../../build/webots_sim/webots_sim.egg-info to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/python3.10/site-packages/webots_sim-0.0.0-py3.10.egg-info
+[1.533s] running install_scripts
+[1.574s] Installing webots_sim script to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/webots_sim
+[1.574s] writing list of installed files to '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/install.log'
+[1.601s] Invoked command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/webots_sim' returned '0': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/webots_sim build --build-base /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/build install --record /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/install.log --install-scripts $base/lib/webots_sim --single-version-externally-managed install_data

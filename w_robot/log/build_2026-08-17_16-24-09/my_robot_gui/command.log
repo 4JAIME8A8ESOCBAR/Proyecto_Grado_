@@ -1,2 +1,0 @@
-Invoking command in '/home/ubuntu/ros_ws/build/my_robot_gui': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake /home/ubuntu/ros_ws/src/my_robot_gui -DCMAKE_INSTALL_PREFIX=/home/ubuntu/ros_ws/install/my_robot_gui
-Invoked command in '/home/ubuntu/ros_ws/build/my_robot_gui' returned '1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake /home/ubuntu/ros_ws/src/my_robot_gui -DCMAKE_INSTALL_PREFIX=/home/ubuntu/ros_ws/install/my_robot_gui

@@ -1,0 +1,2 @@
+[console_scripts]
+webots_sim = webots_sim.potential_field_controller:main

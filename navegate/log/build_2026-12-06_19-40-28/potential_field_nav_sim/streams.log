@@ -1,0 +1,36 @@
+[2.000s] Invoking command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/potential_field_nav_sim': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/potential_field_nav_sim build --build-base /home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/build install --record /home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/install.log --install-scripts $base/lib/potential_field_nav_sim --single-version-externally-managed install_data
+[2.408s] running egg_info
+[2.436s] creating ../../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info
+[2.437s] writing ../../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info/PKG-INFO
+[2.438s] writing dependency_links to ../../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info/dependency_links.txt
+[2.438s] writing entry points to ../../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info/entry_points.txt
+[2.438s] writing requirements to ../../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info/requires.txt
+[2.438s] writing top-level names to ../../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info/top_level.txt
+[2.438s] writing manifest file '../../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info/SOURCES.txt'
+[2.499s] reading manifest file '../../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info/SOURCES.txt'
+[2.501s] writing manifest file '../../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info/SOURCES.txt'
+[2.501s] running build
+[2.501s] running build_py
+[2.501s] creating /home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/build/lib/potential_field_nav_sim
+[2.502s] copying potential_field_nav_sim/main.py -> /home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/build/lib/potential_field_nav_sim
+[2.502s] copying potential_field_nav_sim/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/build/lib/potential_field_nav_sim
+[2.502s] copying potential_field_nav_sim/navigator.py -> /home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/build/lib/potential_field_nav_sim
+[2.502s] running install
+[2.507s] running install_lib
+[2.536s] creating /home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib/python3.10/site-packages/potential_field_nav_sim
+[2.537s] copying /home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/build/lib/potential_field_nav_sim/main.py -> /home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib/python3.10/site-packages/potential_field_nav_sim
+[2.537s] copying /home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/build/lib/potential_field_nav_sim/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib/python3.10/site-packages/potential_field_nav_sim
+[2.537s] copying /home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/build/lib/potential_field_nav_sim/navigator.py -> /home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib/python3.10/site-packages/potential_field_nav_sim
+[2.537s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib/python3.10/site-packages/potential_field_nav_sim/main.py to main.cpython-310.pyc
+[2.538s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib/python3.10/site-packages/potential_field_nav_sim/__init__.py to __init__.cpython-310.pyc
+[2.538s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib/python3.10/site-packages/potential_field_nav_sim/navigator.py to navigator.cpython-310.pyc
+[2.540s] running install_data
+[2.540s] creating /home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/share/ament_index/resource_index/packages
+[2.540s] copying resource/potential_field_nav_sim -> /home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/share/ament_index/resource_index/packages
+[2.541s] copying package.xml -> /home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/share/potential_field_nav_sim
+[2.541s] running install_egg_info
+[2.570s] Copying ../../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info to /home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib/python3.10/site-packages/potential_field_nav_sim-0.0.0-py3.10.egg-info
+[2.572s] running install_scripts
+[2.632s] Installing potential_field_nav_sim script to /home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib/potential_field_nav_sim
+[2.633s] writing list of installed files to '/home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/install.log'
+[2.694s] Invoked command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/potential_field_nav_sim' returned '0': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/potential_field_nav_sim build --build-base /home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/build install --record /home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/install.log --install-scripts $base/lib/potential_field_nav_sim --single-version-externally-managed install_data

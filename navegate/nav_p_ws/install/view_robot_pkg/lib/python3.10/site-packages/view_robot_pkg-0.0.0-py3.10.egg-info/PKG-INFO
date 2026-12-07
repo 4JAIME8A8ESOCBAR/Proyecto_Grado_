@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: view_robot_pkg
+Version: 0.0.0
+Summary: TODO: Package description
+Maintainer: apostolos-ubuntu-pc
+Maintainer-email: apostolos-ubuntu-pc@todo.todo
+License: TODO: License declaration
+Requires-Dist: setuptools
+Dynamic: license
+Dynamic: maintainer
+Dynamic: maintainer-email
+Dynamic: requires-dist
+Dynamic: summary

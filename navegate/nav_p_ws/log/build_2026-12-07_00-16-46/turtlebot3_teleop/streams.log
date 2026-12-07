@@ -1,0 +1,53 @@
+[3.051s] Invoking command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/turtlebot3/turtlebot3_teleop': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_teleop/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/turtlebot3_teleop build --build-base /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_teleop/build install --record /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_teleop/install.log --install-scripts $base/lib/turtlebot3_teleop --single-version-externally-managed install_data
+[3.449s] /home/andres/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+[3.449s]   warnings.warn(msg)
+[3.552s] /home/andres/.local/lib/python3.10/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+[3.552s] !!
+[3.552s] 
+[3.552s]         ********************************************************************************
+[3.553s]         Please consider removing the following classifiers in favor of a SPDX license expression:
+[3.553s] 
+[3.553s]         License :: OSI Approved :: Apache Software License
+[3.553s] 
+[3.553s]         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+[3.553s]         ********************************************************************************
+[3.553s] 
+[3.553s] !!
+[3.554s]   self._finalize_license_expression()
+[3.793s] running egg_info
+[3.840s] creating ../../../build/turtlebot3_teleop/turtlebot3_teleop.egg-info
+[3.840s] writing ../../../build/turtlebot3_teleop/turtlebot3_teleop.egg-info/PKG-INFO
+[3.842s] writing dependency_links to ../../../build/turtlebot3_teleop/turtlebot3_teleop.egg-info/dependency_links.txt
+[3.843s] writing entry points to ../../../build/turtlebot3_teleop/turtlebot3_teleop.egg-info/entry_points.txt
+[3.844s] writing requirements to ../../../build/turtlebot3_teleop/turtlebot3_teleop.egg-info/requires.txt
+[3.844s] writing top-level names to ../../../build/turtlebot3_teleop/turtlebot3_teleop.egg-info/top_level.txt
+[3.844s] writing manifest file '../../../build/turtlebot3_teleop/turtlebot3_teleop.egg-info/SOURCES.txt'
+[3.939s] reading manifest file '../../../build/turtlebot3_teleop/turtlebot3_teleop.egg-info/SOURCES.txt'
+[3.942s] writing manifest file '../../../build/turtlebot3_teleop/turtlebot3_teleop.egg-info/SOURCES.txt'
+[3.942s] running build
+[3.943s] running build_py
+[3.943s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_teleop/build/lib/turtlebot3_teleop
+[3.947s] copying turtlebot3_teleop/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_teleop/build/lib/turtlebot3_teleop
+[3.947s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_teleop/build/lib/turtlebot3_teleop/script
+[3.947s] copying turtlebot3_teleop/script/teleop_keyboard.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_teleop/build/lib/turtlebot3_teleop/script
+[3.947s] copying turtlebot3_teleop/script/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_teleop/build/lib/turtlebot3_teleop/script
+[3.947s] running install
+[3.957s] running install_lib
+[4.008s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_teleop/lib/python3.10/site-packages/turtlebot3_teleop
+[4.008s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_teleop/lib/python3.10/site-packages/turtlebot3_teleop/script
+[4.008s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_teleop/build/lib/turtlebot3_teleop/script/teleop_keyboard.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_teleop/lib/python3.10/site-packages/turtlebot3_teleop/script
+[4.009s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_teleop/build/lib/turtlebot3_teleop/script/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_teleop/lib/python3.10/site-packages/turtlebot3_teleop/script
+[4.010s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_teleop/build/lib/turtlebot3_teleop/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_teleop/lib/python3.10/site-packages/turtlebot3_teleop
+[4.012s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_teleop/lib/python3.10/site-packages/turtlebot3_teleop/script/teleop_keyboard.py to teleop_keyboard.cpython-310.pyc
+[4.016s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_teleop/lib/python3.10/site-packages/turtlebot3_teleop/script/__init__.py to __init__.cpython-310.pyc
+[4.017s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_teleop/lib/python3.10/site-packages/turtlebot3_teleop/__init__.py to __init__.cpython-310.pyc
+[4.018s] running install_data
+[4.019s] creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_teleop/share/ament_index/resource_index/packages
+[4.019s] copying resource/turtlebot3_teleop -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_teleop/share/ament_index/resource_index/packages
+[4.020s] copying package.xml -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_teleop/share/turtlebot3_teleop
+[4.022s] running install_egg_info
+[4.073s] Copying ../../../build/turtlebot3_teleop/turtlebot3_teleop.egg-info to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_teleop/lib/python3.10/site-packages/turtlebot3_teleop-2.3.7-py3.10.egg-info
+[4.075s] running install_scripts
+[4.160s] Installing teleop_keyboard script to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_teleop/lib/turtlebot3_teleop
+[4.163s] writing list of installed files to '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_teleop/install.log'
+[4.316s] Invoked command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/turtlebot3/turtlebot3_teleop' returned '0': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/turtlebot3_teleop/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/turtlebot3_teleop build --build-base /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_teleop/build install --record /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/turtlebot3_teleop/install.log --install-scripts $base/lib/turtlebot3_teleop --single-version-externally-managed install_data

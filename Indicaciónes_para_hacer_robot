@@ -8,3 +8,11 @@ En contexto de lo que se tiene ejecutando en el contenedor es el modelo .urdf vi
 
 
 
+Preaparemos la fase física, para el robot diferencail real que teine RPLIDAR-A1. Teniendo como topicos existentes los siguientes.
+Quiero implementar la programación de un robot diferencial en mi robot diferencial físico con base en tutelbot. Donde en físico tengo motores con encoder, IMU (sensor MPU6050)
+, LIDAR(RP-LIDAR A1), sensor de temperatura y humedad. Donde tópicos vienen ya desde serial por una esp32 que manda los tópicos /odom, /IMU, /scan, /join_states, /temperature, /humidity.
+También tengo una cámara OAK-D ejeuctando unmodelo e visión ariticial para poder detectar la presencia de personas, con label de standing y lying(parada o caída), obteniendo la distancia de la persona  gracias a la cmáara dpth (prfundidad-streo). 
+Además ya tengo el código de mapeo SLAM, con EKF (filtro de Kalman extendido). Solo que sucede que al girar o quere mapear un cuarto o pasillo a 45 grados del cuarto, el robot en el mapeo (en Rviz2) giro 90 gradpos, solpandose el pasillo con el cuarto en el mapa.
+En lo general debo mapear todo un entorno completo de la extensión de un piso completo de 15x15 metros aprox. observar los datos, en si el mapeo en mi computadora mediante Rviz2 (por el momento). Además conectar la detección de personas con cámara OAK-D,y que se observe mediate un tf o algo para ver la distancia de la persona detectada. y también que el recorrido del robot sea autonomo mediante nav2, que mande /cmd_vel, mediante una ley o algo. 
+Utiliza los caluclos de POTENTIAL_FIELD.MD para realizar fuerza atractiva, reactiva y nd, para implementar de mejor manera la técnica de Poteneical Field(Campos poteenciales), navegación autónoma. 
+

@@ -1,0 +1,351 @@
+[0.309s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--packages-select', 'potential_field_nav_sim', 'view_robot_pkg']
+[0.309s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=16, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['potential_field_nav_sim', 'view_robot_pkg'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x7ab902d87160>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x7ab902d17e20>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x7ab902d17e20>>, mixin_verb=('build',))
+[0.401s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.401s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.402s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.402s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.402s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.402s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.402s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/andres/Documents/Proyecto_G/navegate'
+[0.402s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.402s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.402s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.402s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.402s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.402s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.402s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.402s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.403s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.468s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.468s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.468s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.468s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.468s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.469s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.469s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.469s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.469s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.469s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.469s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.469s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.469s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.470s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.470s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws) by extensions ['ignore', 'ignore_ament_install']
+[0.470s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws) by extension 'ignore'
+[0.470s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws) by extension 'ignore_ament_install'
+[0.470s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws) by extensions ['colcon_pkg']
+[0.470s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws) by extension 'colcon_pkg'
+[0.470s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws) by extensions ['colcon_meta']
+[0.470s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws) by extension 'colcon_meta'
+[0.470s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws) by extensions ['ros']
+[0.470s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws) by extension 'ros'
+[0.471s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws) by extensions ['cmake', 'python']
+[0.471s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws) by extension 'cmake'
+[0.471s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws) by extension 'python'
+[0.471s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws) by extensions ['python_setup_py']
+[0.471s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws) by extension 'python_setup_py'
+[0.471s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src) by extensions ['ignore', 'ignore_ament_install']
+[0.471s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src) by extension 'ignore'
+[0.471s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src) by extension 'ignore_ament_install'
+[0.471s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src) by extensions ['colcon_pkg']
+[0.471s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src) by extension 'colcon_pkg'
+[0.472s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src) by extensions ['colcon_meta']
+[0.472s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src) by extension 'colcon_meta'
+[0.472s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src) by extensions ['ros']
+[0.472s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src) by extension 'ros'
+[0.472s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src) by extensions ['cmake', 'python']
+[0.472s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src) by extension 'cmake'
+[0.472s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src) by extension 'python'
+[0.472s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src) by extensions ['python_setup_py']
+[0.472s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src) by extension 'python_setup_py'
+[0.472s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav) by extensions ['ignore', 'ignore_ament_install']
+[0.472s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav) by extension 'ignore'
+[0.472s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav) by extension 'ignore_ament_install'
+[0.473s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav) by extensions ['colcon_pkg']
+[0.473s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav) by extension 'colcon_pkg'
+[0.473s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav) by extensions ['colcon_meta']
+[0.473s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav) by extension 'colcon_meta'
+[0.473s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav) by extensions ['ros']
+[0.473s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav) by extension 'ros'
+[0.478s] DEBUG:colcon.colcon_core.package_identification:Package 'nav_p_ws/src/potential_field_nav' with type 'ros.ament_python' and name 'potential_field_nav'
+[0.478s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav_sim) by extensions ['ignore', 'ignore_ament_install']
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav_sim) by extension 'ignore'
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav_sim) by extension 'ignore_ament_install'
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav_sim) by extensions ['colcon_pkg']
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav_sim) by extension 'colcon_pkg'
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav_sim) by extensions ['colcon_meta']
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav_sim) by extension 'colcon_meta'
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav_sim) by extensions ['ros']
+[0.479s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/potential_field_nav_sim) by extension 'ros'
+[0.480s] DEBUG:colcon.colcon_core.package_identification:Package 'nav_p_ws/src/potential_field_nav_sim' with type 'ros.ament_python' and name 'potential_field_nav_sim'
+[0.480s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3) by extensions ['ignore', 'ignore_ament_install']
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3) by extension 'ignore'
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3) by extension 'ignore_ament_install'
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3) by extensions ['colcon_pkg']
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3) by extension 'colcon_pkg'
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3) by extensions ['colcon_meta']
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3) by extension 'colcon_meta'
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3) by extensions ['ros']
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3) by extension 'ros'
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3) by extensions ['cmake', 'python']
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3) by extension 'cmake'
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3) by extension 'python'
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3) by extensions ['python_setup_py']
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3) by extension 'python_setup_py'
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker) by extensions ['ignore', 'ignore_ament_install']
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker) by extension 'ignore'
+[0.481s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker) by extension 'ignore_ament_install'
+[0.482s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker) by extensions ['colcon_pkg']
+[0.482s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker) by extension 'colcon_pkg'
+[0.482s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker) by extensions ['colcon_meta']
+[0.482s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker) by extension 'colcon_meta'
+[0.482s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker) by extensions ['ros']
+[0.482s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker) by extension 'ros'
+[0.482s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker) by extensions ['cmake', 'python']
+[0.482s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker) by extension 'cmake'
+[0.482s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker) by extension 'python'
+[0.482s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker) by extensions ['python_setup_py']
+[0.482s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker) by extension 'python_setup_py'
+[0.482s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/humble) by extensions ['ignore', 'ignore_ament_install']
+[0.482s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/humble) by extension 'ignore'
+[0.482s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/humble) by extension 'ignore_ament_install'
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/humble) by extensions ['colcon_pkg']
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/humble) by extension 'colcon_pkg'
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/humble) by extensions ['colcon_meta']
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/humble) by extension 'colcon_meta'
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/humble) by extensions ['ros']
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/humble) by extension 'ros'
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/humble) by extensions ['cmake', 'python']
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/humble) by extension 'cmake'
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/humble) by extension 'python'
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/humble) by extensions ['python_setup_py']
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/humble) by extension 'python_setup_py'
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/jazzy) by extensions ['ignore', 'ignore_ament_install']
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/jazzy) by extension 'ignore'
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/jazzy) by extension 'ignore_ament_install'
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/jazzy) by extensions ['colcon_pkg']
+[0.483s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/jazzy) by extension 'colcon_pkg'
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/jazzy) by extensions ['colcon_meta']
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/jazzy) by extension 'colcon_meta'
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/jazzy) by extensions ['ros']
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/jazzy) by extension 'ros'
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/jazzy) by extensions ['cmake', 'python']
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/jazzy) by extension 'cmake'
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/jazzy) by extension 'python'
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/jazzy) by extensions ['python_setup_py']
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/docker/jazzy) by extension 'python_setup_py'
+[0.484s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3) by extensions ['ignore', 'ignore_ament_install']
+[0.485s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3) by extension 'ignore'
+[0.485s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3) by extension 'ignore_ament_install'
+[0.485s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3) by extensions ['colcon_pkg']
+[0.485s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3) by extension 'colcon_pkg'
+[0.485s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3) by extensions ['colcon_meta']
+[0.485s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3) by extension 'colcon_meta'
+[0.485s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3) by extensions ['ros']
+[0.485s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3) by extension 'ros'
+[0.487s] DEBUG:colcon.colcon_core.package_identification:Package 'nav_p_ws/src/turtlebot3/turtlebot3' with type 'ros.ament_cmake' and name 'turtlebot3'
+[0.487s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_bringup) by extensions ['ignore', 'ignore_ament_install']
+[0.487s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_bringup) by extension 'ignore'
+[0.487s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_bringup) by extension 'ignore_ament_install'
+[0.487s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_bringup) by extensions ['colcon_pkg']
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_bringup) by extension 'colcon_pkg'
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_bringup) by extensions ['colcon_meta']
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_bringup) by extension 'colcon_meta'
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_bringup) by extensions ['ros']
+[0.488s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_bringup) by extension 'ros'
+[0.490s] DEBUG:colcon.colcon_core.package_identification:Package 'nav_p_ws/src/turtlebot3/turtlebot3_bringup' with type 'ros.ament_cmake' and name 'turtlebot3_bringup'
+[0.490s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_cartographer) by extensions ['ignore', 'ignore_ament_install']
+[0.490s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_cartographer) by extension 'ignore'
+[0.491s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_cartographer) by extension 'ignore_ament_install'
+[0.491s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_cartographer) by extensions ['colcon_pkg']
+[0.491s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_cartographer) by extension 'colcon_pkg'
+[0.491s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_cartographer) by extensions ['colcon_meta']
+[0.491s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_cartographer) by extension 'colcon_meta'
+[0.491s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_cartographer) by extensions ['ros']
+[0.491s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_cartographer) by extension 'ros'
+[0.493s] DEBUG:colcon.colcon_core.package_identification:Package 'nav_p_ws/src/turtlebot3/turtlebot3_cartographer' with type 'ros.ament_cmake' and name 'turtlebot3_cartographer'
+[0.493s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_description) by extensions ['ignore', 'ignore_ament_install']
+[0.494s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_description) by extension 'ignore'
+[0.494s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_description) by extension 'ignore_ament_install'
+[0.494s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_description) by extensions ['colcon_pkg']
+[0.494s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_description) by extension 'colcon_pkg'
+[0.495s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_description) by extensions ['colcon_meta']
+[0.495s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_description) by extension 'colcon_meta'
+[0.495s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_description) by extensions ['ros']
+[0.495s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_description) by extension 'ros'
+[0.497s] DEBUG:colcon.colcon_core.package_identification:Package 'nav_p_ws/src/turtlebot3/turtlebot3_description' with type 'ros.ament_cmake' and name 'turtlebot3_description'
+[0.497s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_example) by extensions ['ignore', 'ignore_ament_install']
+[0.498s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_example) by extension 'ignore'
+[0.498s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_example) by extension 'ignore_ament_install'
+[0.498s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_example) by extensions ['colcon_pkg']
+[0.498s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_example) by extension 'colcon_pkg'
+[0.498s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_example) by extensions ['colcon_meta']
+[0.498s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_example) by extension 'colcon_meta'
+[0.499s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_example) by extensions ['ros']
+[0.499s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_example) by extension 'ros'
+[0.506s] DEBUG:colcon.colcon_core.package_identification:Package 'nav_p_ws/src/turtlebot3/turtlebot3_example' with type 'ros.ament_python' and name 'turtlebot3_example'
+[0.506s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_navigation2) by extensions ['ignore', 'ignore_ament_install']
+[0.506s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_navigation2) by extension 'ignore'
+[0.507s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_navigation2) by extension 'ignore_ament_install'
+[0.507s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_navigation2) by extensions ['colcon_pkg']
+[0.507s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_navigation2) by extension 'colcon_pkg'
+[0.507s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_navigation2) by extensions ['colcon_meta']
+[0.507s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_navigation2) by extension 'colcon_meta'
+[0.507s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_navigation2) by extensions ['ros']
+[0.507s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_navigation2) by extension 'ros'
+[0.508s] DEBUG:colcon.colcon_core.package_identification:Package 'nav_p_ws/src/turtlebot3/turtlebot3_navigation2' with type 'ros.ament_cmake' and name 'turtlebot3_navigation2'
+[0.509s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_node) by extensions ['ignore', 'ignore_ament_install']
+[0.509s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_node) by extension 'ignore'
+[0.509s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_node) by extension 'ignore_ament_install'
+[0.509s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_node) by extensions ['colcon_pkg']
+[0.509s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_node) by extension 'colcon_pkg'
+[0.509s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_node) by extensions ['colcon_meta']
+[0.509s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_node) by extension 'colcon_meta'
+[0.509s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_node) by extensions ['ros']
+[0.509s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_node) by extension 'ros'
+[0.511s] DEBUG:colcon.colcon_core.package_identification:Package 'nav_p_ws/src/turtlebot3/turtlebot3_node' with type 'ros.ament_cmake' and name 'turtlebot3_node'
+[0.511s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_teleop) by extensions ['ignore', 'ignore_ament_install']
+[0.511s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_teleop) by extension 'ignore'
+[0.511s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_teleop) by extension 'ignore_ament_install'
+[0.511s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_teleop) by extensions ['colcon_pkg']
+[0.511s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_teleop) by extension 'colcon_pkg'
+[0.511s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_teleop) by extensions ['colcon_meta']
+[0.511s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_teleop) by extension 'colcon_meta'
+[0.512s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_teleop) by extensions ['ros']
+[0.512s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/turtlebot3/turtlebot3_teleop) by extension 'ros'
+[0.513s] DEBUG:colcon.colcon_core.package_identification:Package 'nav_p_ws/src/turtlebot3/turtlebot3_teleop' with type 'ros.ament_python' and name 'turtlebot3_teleop'
+[0.513s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/view_robot_pkg) by extensions ['ignore', 'ignore_ament_install']
+[0.513s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/view_robot_pkg) by extension 'ignore'
+[0.513s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/view_robot_pkg) by extension 'ignore_ament_install'
+[0.513s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/view_robot_pkg) by extensions ['colcon_pkg']
+[0.513s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/view_robot_pkg) by extension 'colcon_pkg'
+[0.513s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/view_robot_pkg) by extensions ['colcon_meta']
+[0.513s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/view_robot_pkg) by extension 'colcon_meta'
+[0.513s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/view_robot_pkg) by extensions ['ros']
+[0.513s] Level 1:colcon.colcon_core.package_identification:_identify(nav_p_ws/src/view_robot_pkg) by extension 'ros'
+[0.514s] DEBUG:colcon.colcon_core.package_identification:Package 'nav_p_ws/src/view_robot_pkg' with type 'ros.ament_python' and name 'view_robot_pkg'
+[0.514s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.514s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.514s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.514s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.514s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.551s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'potential_field_nav' in 'nav_p_ws/src/potential_field_nav'
+[0.551s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'turtlebot3_cartographer' in 'nav_p_ws/src/turtlebot3/turtlebot3_cartographer'
+[0.551s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'turtlebot3_description' in 'nav_p_ws/src/turtlebot3/turtlebot3_description'
+[0.551s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'turtlebot3_example' in 'nav_p_ws/src/turtlebot3/turtlebot3_example'
+[0.551s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'turtlebot3_navigation2' in 'nav_p_ws/src/turtlebot3/turtlebot3_navigation2'
+[0.551s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'turtlebot3_node' in 'nav_p_ws/src/turtlebot3/turtlebot3_node'
+[0.551s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'turtlebot3_teleop' in 'nav_p_ws/src/turtlebot3/turtlebot3_teleop'
+[0.551s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'turtlebot3_bringup' in 'nav_p_ws/src/turtlebot3/turtlebot3_bringup'
+[0.551s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'turtlebot3' in 'nav_p_ws/src/turtlebot3/turtlebot3'
+[0.552s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.552s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.559s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 3 installed packages in /home/andres/microros_ws/install
+[0.560s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 16 installed packages in /home/andres/turtlebot3_ws/install
+[0.561s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 2 installed packages in /home/andres/Documents/Robotica/LIDAR/install
+[0.562s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 3 installed packages in /home/andres/ros2_ws/install
+[0.565s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 489 installed packages in /opt/ros/humble
+[0.600s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.719s] Level 5:colcon.colcon_core.verb:set package 'potential_field_nav_sim' build argument 'cmake_args' from command line to 'None'
+[0.720s] Level 5:colcon.colcon_core.verb:set package 'potential_field_nav_sim' build argument 'cmake_target' from command line to 'None'
+[0.720s] Level 5:colcon.colcon_core.verb:set package 'potential_field_nav_sim' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.720s] Level 5:colcon.colcon_core.verb:set package 'potential_field_nav_sim' build argument 'cmake_clean_cache' from command line to 'False'
+[0.720s] Level 5:colcon.colcon_core.verb:set package 'potential_field_nav_sim' build argument 'cmake_clean_first' from command line to 'False'
+[0.720s] Level 5:colcon.colcon_core.verb:set package 'potential_field_nav_sim' build argument 'cmake_force_configure' from command line to 'False'
+[0.720s] Level 5:colcon.colcon_core.verb:set package 'potential_field_nav_sim' build argument 'ament_cmake_args' from command line to 'None'
+[0.720s] Level 5:colcon.colcon_core.verb:set package 'potential_field_nav_sim' build argument 'catkin_cmake_args' from command line to 'None'
+[0.720s] Level 5:colcon.colcon_core.verb:set package 'potential_field_nav_sim' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.720s] DEBUG:colcon.colcon_core.verb:Building package 'potential_field_nav_sim' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim', 'merge_install': False, 'path': '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/potential_field_nav_sim', 'symlink_install': False, 'test_result_base': None}
+[0.721s] Level 5:colcon.colcon_core.verb:set package 'view_robot_pkg' build argument 'cmake_args' from command line to 'None'
+[0.721s] Level 5:colcon.colcon_core.verb:set package 'view_robot_pkg' build argument 'cmake_target' from command line to 'None'
+[0.721s] Level 5:colcon.colcon_core.verb:set package 'view_robot_pkg' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.721s] Level 5:colcon.colcon_core.verb:set package 'view_robot_pkg' build argument 'cmake_clean_cache' from command line to 'False'
+[0.721s] Level 5:colcon.colcon_core.verb:set package 'view_robot_pkg' build argument 'cmake_clean_first' from command line to 'False'
+[0.721s] Level 5:colcon.colcon_core.verb:set package 'view_robot_pkg' build argument 'cmake_force_configure' from command line to 'False'
+[0.721s] Level 5:colcon.colcon_core.verb:set package 'view_robot_pkg' build argument 'ament_cmake_args' from command line to 'None'
+[0.721s] Level 5:colcon.colcon_core.verb:set package 'view_robot_pkg' build argument 'catkin_cmake_args' from command line to 'None'
+[0.721s] Level 5:colcon.colcon_core.verb:set package 'view_robot_pkg' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.721s] DEBUG:colcon.colcon_core.verb:Building package 'view_robot_pkg' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/andres/Documents/Proyecto_G/navegate/build/view_robot_pkg', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg', 'merge_install': False, 'path': '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/view_robot_pkg', 'symlink_install': False, 'test_result_base': None}
+[0.721s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.723s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.723s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/potential_field_nav_sim' with build type 'ament_python'
+[0.723s] Level 1:colcon.colcon_core.shell:create_environment_hook('potential_field_nav_sim', 'ament_prefix_path')
+[0.728s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.729s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/share/potential_field_nav_sim/hook/ament_prefix_path.ps1'
+[0.731s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/share/potential_field_nav_sim/hook/ament_prefix_path.dsv'
+[0.732s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/share/potential_field_nav_sim/hook/ament_prefix_path.sh'
+[0.733s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.733s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.745s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/view_robot_pkg' with build type 'ament_python'
+[0.746s] Level 1:colcon.colcon_core.shell:create_environment_hook('view_robot_pkg', 'ament_prefix_path')
+[0.746s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/share/view_robot_pkg/hook/ament_prefix_path.ps1'
+[0.747s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/share/view_robot_pkg/hook/ament_prefix_path.dsv'
+[0.748s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/share/view_robot_pkg/hook/ament_prefix_path.sh'
+[0.749s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.749s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.106s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/potential_field_nav_sim'
+[1.106s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.106s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.439s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/view_robot_pkg'
+[1.439s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.439s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.721s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: install_scripts, install_egg_info, dist_info, setopt, build_ext, rotate, build_py, extract_messages, init_catalog, bdist_rpm, easy_install, update_catalog, nosetests, build_scripts, install_headers, saveopts, bdist_wheel, bdist_egg, egg_info, bdist, clean, bdist_dumb, develop, editable_wheel, install, install_data, install_lib, symlink_data, check, build, compile_catalog, sdist, alias, build_clib
+[2.724s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/potential_field_nav_sim': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/potential_field_nav_sim build --build-base /home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/build install --record /home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/install.log --install-scripts $base/lib/potential_field_nav_sim --single-version-externally-managed install_data
+[2.728s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: install_scripts, install_egg_info, dist_info, setopt, build_ext, rotate, build_py, extract_messages, init_catalog, bdist_rpm, easy_install, update_catalog, nosetests, build_scripts, install_headers, saveopts, bdist_wheel, bdist_egg, egg_info, bdist, clean, bdist_dumb, develop, editable_wheel, install, install_data, install_lib, symlink_data, check, build, compile_catalog, sdist, alias, build_clib
+[2.732s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/view_robot_pkg': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/build/view_robot_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/view_robot_pkg build --build-base /home/andres/Documents/Proyecto_G/navegate/build/view_robot_pkg/build install --record /home/andres/Documents/Proyecto_G/navegate/build/view_robot_pkg/install.log --install-scripts $base/lib/view_robot_pkg --single-version-externally-managed install_data
+[3.418s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/potential_field_nav_sim' returned '0': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/potential_field_nav_sim build --build-base /home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/build install --record /home/andres/Documents/Proyecto_G/navegate/build/potential_field_nav_sim/install.log --install-scripts $base/lib/potential_field_nav_sim --single-version-externally-managed install_data
+[3.428s] Level 1:colcon.colcon_core.environment:checking '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim' for CMake module files
+[3.429s] Level 1:colcon.colcon_core.environment:checking '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim' for CMake config files
+[3.430s] Level 1:colcon.colcon_core.environment:checking '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib'
+[3.430s] Level 1:colcon.colcon_core.environment:checking '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/bin'
+[3.430s] Level 1:colcon.colcon_core.environment:checking '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib/pkgconfig/potential_field_nav_sim.pc'
+[3.430s] Level 1:colcon.colcon_core.environment:checking '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/lib/python3.10/site-packages'
+[3.430s] Level 1:colcon.colcon_core.shell:create_environment_hook('potential_field_nav_sim', 'pythonpath')
+[3.431s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/share/potential_field_nav_sim/hook/pythonpath.ps1'
+[3.431s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/share/potential_field_nav_sim/hook/pythonpath.dsv'
+[3.431s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/share/potential_field_nav_sim/hook/pythonpath.sh'
+[3.432s] Level 1:colcon.colcon_core.environment:checking '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/bin'
+[3.432s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(potential_field_nav_sim)
+[3.433s] INFO:colcon.colcon_core.shell:Creating package script '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/share/potential_field_nav_sim/package.ps1'
+[3.434s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/share/potential_field_nav_sim/package.dsv'
+[3.435s] INFO:colcon.colcon_core.shell:Creating package script '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/share/potential_field_nav_sim/package.sh'
+[3.437s] INFO:colcon.colcon_core.shell:Creating package script '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/share/potential_field_nav_sim/package.bash'
+[3.439s] INFO:colcon.colcon_core.shell:Creating package script '/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/share/potential_field_nav_sim/package.zsh'
+[3.440s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/andres/Documents/Proyecto_G/navegate/install/potential_field_nav_sim/share/colcon-core/packages/potential_field_nav_sim)
+[3.467s] Level 1:colcon.colcon_core.environment:checking '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg' for CMake module files
+[3.468s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/view_robot_pkg' returned '0': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/build/view_robot_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/view_robot_pkg build --build-base /home/andres/Documents/Proyecto_G/navegate/build/view_robot_pkg/build install --record /home/andres/Documents/Proyecto_G/navegate/build/view_robot_pkg/install.log --install-scripts $base/lib/view_robot_pkg --single-version-externally-managed install_data
+[3.468s] Level 1:colcon.colcon_core.environment:checking '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg' for CMake config files
+[3.469s] Level 1:colcon.colcon_core.environment:checking '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/lib'
+[3.469s] Level 1:colcon.colcon_core.environment:checking '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/bin'
+[3.469s] Level 1:colcon.colcon_core.environment:checking '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/lib/pkgconfig/view_robot_pkg.pc'
+[3.469s] Level 1:colcon.colcon_core.environment:checking '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/lib/python3.10/site-packages'
+[3.469s] Level 1:colcon.colcon_core.shell:create_environment_hook('view_robot_pkg', 'pythonpath')
+[3.470s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/share/view_robot_pkg/hook/pythonpath.ps1'
+[3.471s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/share/view_robot_pkg/hook/pythonpath.dsv'
+[3.471s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/share/view_robot_pkg/hook/pythonpath.sh'
+[3.472s] Level 1:colcon.colcon_core.environment:checking '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/bin'
+[3.473s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(view_robot_pkg)
+[3.473s] INFO:colcon.colcon_core.shell:Creating package script '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/share/view_robot_pkg/package.ps1'
+[3.474s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/share/view_robot_pkg/package.dsv'
+[3.475s] INFO:colcon.colcon_core.shell:Creating package script '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/share/view_robot_pkg/package.sh'
+[3.475s] INFO:colcon.colcon_core.shell:Creating package script '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/share/view_robot_pkg/package.bash'
+[3.475s] INFO:colcon.colcon_core.shell:Creating package script '/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/share/view_robot_pkg/package.zsh'
+[3.476s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/andres/Documents/Proyecto_G/navegate/install/view_robot_pkg/share/colcon-core/packages/view_robot_pkg)
+[3.477s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[3.477s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[3.477s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[3.477s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[3.491s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[3.491s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[3.491s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[3.518s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[3.519s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/andres/Documents/Proyecto_G/navegate/install/local_setup.ps1'
+[3.522s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/andres/Documents/Proyecto_G/navegate/install/_local_setup_util_ps1.py'
+[3.525s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/andres/Documents/Proyecto_G/navegate/install/setup.ps1'
+[3.528s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/andres/Documents/Proyecto_G/navegate/install/local_setup.sh'
+[3.529s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/andres/Documents/Proyecto_G/navegate/install/_local_setup_util_sh.py'
+[3.530s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/andres/Documents/Proyecto_G/navegate/install/setup.sh'
+[3.533s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/andres/Documents/Proyecto_G/navegate/install/local_setup.bash'
+[3.534s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/andres/Documents/Proyecto_G/navegate/install/setup.bash'
+[3.537s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/andres/Documents/Proyecto_G/navegate/install/local_setup.zsh'
+[3.538s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/andres/Documents/Proyecto_G/navegate/install/setup.zsh'

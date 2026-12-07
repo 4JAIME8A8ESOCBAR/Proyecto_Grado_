@@ -1,0 +1,621 @@
+<?xml version="1.0"?>
+
+<robot name="view_robot_pkg">
+
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.0117" rpy="0 0 0"/>
+  </joint>
+  
+  <link name="base_link">
+    <inertial>
+      <origin
+        xyz="0.0314045625132294 0.00138276630641419 0.0680340512706655"
+        rpy="0 0 0" />
+      <mass
+        value="1.46144734837562" />
+      <inertia
+        ixx="0.00376697118275907"
+        ixy="-1.74837777263869E-05"
+        ixz="-2.09189261471494E-05"
+        iyy="0.0059784204663213"
+        iyz="1.389560446695E-06"
+        izz="0.0092941099871344" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/chasis_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.796078431372549 0.823529411764706 0.937254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/chasis_link.STL" />
+      </geometry>
+    </collision>
+  </link> 
+
+  <link
+    name="left_wheel_link">
+    <inertial>
+      <origin
+        xyz="-8.09263628331891E-10 -2.1999395360961E-11 -0.000689907751152977"
+        rpy="0 0 0" />
+      <mass
+        value="0.0351748276981326" />
+      <inertia
+        ixx="1.52368042762531E-05"
+        ixy="-3.74348510822084E-10"
+        ixz="-8.01534865951898E-14"
+        iyy="1.52374582491203E-05"
+        iyz="5.35793823443978E-15"
+        izz="2.57858861550238E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/left_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0 0.717647058823529 0.968627450980392 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/left_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <gazebo reference="left_wheel_link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <kp>500000.0</kp>
+    <kd>10.0</kd>
+  </gazebo>
+  
+  <joint
+    name="left_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="0.10312 0.10821 0.0117"
+      rpy="1.5708 0 3.1416" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_wheel_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="100"
+      velocity="100" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+  <link
+    name="right_wheel_link">
+    <inertial>
+      <origin
+        xyz="6.23439633251621E-11 -8.07158714866141E-10 -0.000689907751152852"
+        rpy="0 0 0" />
+      <mass
+        value="0.0351748276981322" />
+      <inertia
+        ixx="1.52374193179516E-05"
+        ixy="4.05069252884264E-10"
+        ixz="-1.35263211293743E-15"
+        iyy="1.52368432074216E-05"
+        iyz="-8.03209914655506E-14"
+        izz="2.57858861550236E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/rigth_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0 0.717647058823529 0.968627450980392 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/rigth_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <gazebo reference="right_wheel_link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <kp>500000.0</kp>
+    <kd>10.0</kd>
+  </gazebo>
+
+  <joint
+    name="right_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="0.10312 -0.10179 0.0117"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_wheel_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      effort="100"
+      velocity="100" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+  <link
+    name="left_scatter_wheel_link">
+    <inertial>
+      <origin
+        xyz="-0.0165000004406401 6.7930269742611E-10 0.0124600921932741"
+        rpy="0 0 0" />
+      <mass
+        value="0.035174827414511" />
+      <inertia
+        ixx="1.52369403282597E-05"
+        ixy="4.58923905726726E-10"
+        ixz="-3.80246283822857E-14"
+        iyy="1.52373221304813E-05"
+        iyz="7.19369155249459E-14"
+        izz="2.57858861082251E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/left_scatter_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0 0.717647058823529 0.968627450980392 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/left_scatter_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_scatter_wheel_joint"
+    type="fixed">
+    <origin
+      xyz="-0.053876 0.096709 0.0117"
+      rpy="1.5708 0 3.1416" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_scatter_wheel_link" />
+    <axis
+      xyz="0 0 0" />
+    <limit
+      effort="100"
+      velocity="100" />
+  </joint>
+  <link
+    name="right_scatter_wheel_link">
+    <inertial>
+      <origin
+        xyz="0.0165000007732531 -2.56859422620437E-10 0.0124600921799567"
+        rpy="0 0 0" />
+      <mass
+        value="0.0351748273485188" />
+      <inertia
+        ixx="1.52366409701493E-05"
+        ixy="-8.19199779427474E-11"
+        ixz="7.27290916563538E-14"
+        iyy="1.52376214694801E-05"
+        iyz="-3.08921383667E-14"
+        izz="2.57858860940626E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/rigth_scatter_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0 0.717647058823529 0.968627450980392 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/rigth_scatter_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_scatter_wheel_joint"
+    type="fixed">
+    <origin
+      xyz="-0.053876 -0.090391 0.0117"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_scatter_wheel_link" />
+    <axis
+      xyz="0 0 0" />
+    <limit
+      effort="100"
+      velocity="100" />
+  </joint>
+  <link
+    name="laser_Link">
+    <inertial>
+      <origin
+        xyz="0.000755611314601279 -0.0115211306766573 -0.0160015265158407"
+        rpy="0 0 0" />
+      <mass
+        value="0.0941037627171656" />
+      <inertia
+        ixx="4.42494351781952E-05"
+        ixy="1.29991063726506E-06"
+        ixz="-6.9572784440003E-10"
+        iyy="2.80122913160307E-05"
+        iyz="3.36283554395257E-07"
+        izz="6.94752357987146E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/lidar_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/lidar_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="laser_joint"
+    type="fixed">
+    <origin
+      xyz="0.017496 0.0028977 0.17995"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="laser_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="IMU_link">
+    <inertial>
+      <origin
+        xyz="-0.056598551048846 -0.00544011136407747 0.0215718285079595"
+        rpy="0 0 0" />
+      <mass
+        value="1.38001293585088" />
+      <inertia
+        ixx="0.00373761841420655"
+        ixy="-1.7482778908107E-05"
+        ixz="-2.09189273210937E-05"
+        iyy="0.00597109160269165"
+        iyz="1.38942063959227E-06"
+        izz="0.00926382398857742" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/IMU_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.796078431372549 0.823529411764706 0.937254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/IMU_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="IMU_joint"
+    type="fixed">
+    <origin
+      xyz="0.084924 0.006309 0.0495"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="IMU_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="oak_Link">
+    <inertial>
+      <origin
+        xyz="-0.00441251155255146 0.0278047388748209 0.00357605663163436"
+        rpy="0 0 0" />
+      <mass
+        value="0.0407155163869306" />
+      <inertia
+        ixx="3.40770325291344E-05"
+        ixy="3.91402950823342E-08"
+        ixz="-3.21805992651114E-07"
+        iyy="1.00515082134887E-05"
+        iyz="5.47766316670236E-09"
+        izz="2.65392831399318E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/oak_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.592156862745098 0.666666666666667 0.682352941176471 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/oak_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="oak_joint"
+    type="fixed">
+    <origin
+      xyz="0.124381189509128 -0.0240409638588663 0.146083124064216"
+      rpy="0 -0.148352986419508 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="oak_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="temp_Link">
+    <inertial>
+      <origin
+        xyz="-0.00181521112068114 3.26885497146864E-05 0.0236000563738162"
+        rpy="0 0 0" />
+      <mass
+        value="0.0160471027565493" />
+      <inertia
+        ixx="4.43587313519942E-06"
+        ixy="-8.36890614309449E-11"
+        ixz="7.13055861355911E-08"
+        iyy="3.80172618975773E-06"
+        iyz="9.14546601515786E-11"
+        izz="1.10273593838166E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/temp_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/temp_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="temp_joint"
+    type="fixed">
+    <origin
+      xyz="0.12412 0.070459 0.1082"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="temp_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="hum_Link">
+    <inertial>
+      <origin
+        xyz="-0.0018152111206812 3.26885497115154E-05 0.0236000563738178"
+        rpy="0 0 0" />
+      <mass
+        value="0.0160471027565493" />
+      <inertia
+        ixx="4.43587313519942E-06"
+        ixy="-8.36890614302365E-11"
+        ixz="7.13055861355934E-08"
+        iyy="3.80172618975773E-06"
+        iyz="9.14546601517481E-11"
+        izz="1.10273593838166E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/hum_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://view_robot_pkg/meshes/hum_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="hum_joint"
+    type="fixed">
+    <origin
+      xyz="0.12412 0.090459 0.1082"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="hum_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+
+  <gazebo>
+    <plugin name="diff_drive_controller" filename="libgazebo_ros_diff_drive.so">
+      <update_rate>50</update_rate>
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.210</wheel_separation> <!-- Distancia lateral entre centros de rueda -->
+      <wheel_diameter>0.065</wheel_diameter>   <!-- Diámetro de tus ruedas -->
+      <max_wheel_torque>20</max_wheel_torque>
+      <max_wheel_acceleration>1.0</max_wheel_acceleration>
+      <command_topic>cmd_vel</command_topic>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <publish_wheel_tf>true</publish_wheel_tf>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+    </plugin>
+  </gazebo>
+
+  <gazebo reference="laser_Link">
+    <sensor type="ray" name="lidar">
+      <visualize>true</visualize>
+      <update_rate>30</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>720</samples>
+            <resolution>1.0</resolution>
+            <min_angle>-1.5708</min_angle>
+            <max_angle>1.5708</max_angle>
+          </horizontal>
+          <vertical>
+            <samples>5</samples>
+            <resolution>1.0</resolution>
+            <min_angle>-0.12</min_angle>
+            <max_angle>0.12</max_angle>
+          </vertical>
+        </scan>
+        <range>
+          <min>0.02</min>
+          <max>10.0</max>
+          <resolution>0.005</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.001</stddev>
+        </noise>
+      </ray>
+      <plugin name="gazebo_ros_ray" filename="libgazebo_ros_ray_sensor.so">
+        <ros>
+          <namespace>/</namespace>
+          <remapping>~/out:=scan</remapping>
+        </ros>
+        <output_type>sensor_msgs/LaserScan</output_type>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+</robot>

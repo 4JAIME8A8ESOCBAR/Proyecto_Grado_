@@ -1,0 +1,21 @@
+[1.080s] Invoking command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/view_robot_pkg': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/view_robot_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/view_robot_pkg/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/view_robot_pkg build --build-base /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/view_robot_pkg/build install --record /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/view_robot_pkg/install.log --install-scripts $base/lib/view_robot_pkg --single-version-externally-managed install_data
+[1.231s] /home/andres/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+[1.231s]   warnings.warn(msg)
+[1.330s] running egg_info
+[1.346s] writing ../../build/view_robot_pkg/view_robot_pkg.egg-info/PKG-INFO
+[1.346s] writing dependency_links to ../../build/view_robot_pkg/view_robot_pkg.egg-info/dependency_links.txt
+[1.346s] writing requirements to ../../build/view_robot_pkg/view_robot_pkg.egg-info/requires.txt
+[1.346s] writing top-level names to ../../build/view_robot_pkg/view_robot_pkg.egg-info/top_level.txt
+[1.380s] reading manifest file '../../build/view_robot_pkg/view_robot_pkg.egg-info/SOURCES.txt'
+[1.381s] writing manifest file '../../build/view_robot_pkg/view_robot_pkg.egg-info/SOURCES.txt'
+[1.381s] running build
+[1.381s] running build_py
+[1.381s] running install
+[1.385s] running install_lib
+[1.401s] running install_data
+[1.402s] running install_egg_info
+[1.419s] removing '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/view_robot_pkg/lib/python3.10/site-packages/view_robot_pkg-0.0.0-py3.10.egg-info' (and everything under it)
+[1.420s] Copying ../../build/view_robot_pkg/view_robot_pkg.egg-info to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/view_robot_pkg/lib/python3.10/site-packages/view_robot_pkg-0.0.0-py3.10.egg-info
+[1.420s] running install_scripts
+[1.453s] writing list of installed files to '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/view_robot_pkg/install.log'
+[1.474s] Invoked command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/view_robot_pkg' returned '0': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/view_robot_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/view_robot_pkg/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/view_robot_pkg build --build-base /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/view_robot_pkg/build install --record /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/view_robot_pkg/install.log --install-scripts $base/lib/view_robot_pkg --single-version-externally-managed install_data

@@ -1,0 +1,35 @@
+running egg_info
+creating ../../build/webots_sim/webots_sim.egg-info
+writing ../../build/webots_sim/webots_sim.egg-info/PKG-INFO
+writing dependency_links to ../../build/webots_sim/webots_sim.egg-info/dependency_links.txt
+writing entry points to ../../build/webots_sim/webots_sim.egg-info/entry_points.txt
+writing requirements to ../../build/webots_sim/webots_sim.egg-info/requires.txt
+writing top-level names to ../../build/webots_sim/webots_sim.egg-info/top_level.txt
+writing manifest file '../../build/webots_sim/webots_sim.egg-info/SOURCES.txt'
+reading manifest file '../../build/webots_sim/webots_sim.egg-info/SOURCES.txt'
+writing manifest file '../../build/webots_sim/webots_sim.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/build/lib/webots_sim
+copying webots_sim/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/build/lib/webots_sim
+copying webots_sim/navigator.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/build/lib/webots_sim
+running install
+running install_lib
+creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/python3.10/site-packages/webots_sim
+copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/build/lib/webots_sim/__init__.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/python3.10/site-packages/webots_sim
+copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/build/lib/webots_sim/navigator.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/python3.10/site-packages/webots_sim
+byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/python3.10/site-packages/webots_sim/__init__.py to __init__.cpython-310.pyc
+byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/python3.10/site-packages/webots_sim/navigator.py to navigator.cpython-310.pyc
+running install_data
+creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/share/ament_index/resource_index/packages
+copying resource/webots_sim -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/share/ament_index/resource_index/packages
+copying package.xml -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/share/webots_sim
+creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/share/webots_sim/launch
+copying launch/webots_sim.launch.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/share/webots_sim/launch
+creating /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/share/webots_sim/worlds
+copying worlds/potential_field_world.wbt -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/share/webots_sim/worlds
+running install_egg_info
+Copying ../../build/webots_sim/webots_sim.egg-info to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/python3.10/site-packages/webots_sim-0.0.0-py3.10.egg-info
+running install_scripts
+Installing webots_sim script to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/webots_sim/lib/webots_sim
+writing list of installed files to '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/webots_sim/install.log'

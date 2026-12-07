@@ -13,7 +13,7 @@ def generate_launch_description():
     rviz_config = LaunchConfiguration('rviz_config')
     declare_rviz = DeclareLaunchArgument(
         'rviz_config',
-        default_value=os.path.join(bringup_pkg, 'rviz', 'slam_view.rviz'),
+        default_value=os.path.join(bringup_pkg, 'rviz', 'RViz_pg.rviz'),
         description='Archivo de configuración de RViz para SLAM')
 
     rviz = Node(

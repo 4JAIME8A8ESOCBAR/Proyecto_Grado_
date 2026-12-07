@@ -117,7 +117,7 @@
       friction="0.1" />
   </joint>
   <link
-    name="rigth_wheel_link">
+    name="right_wheel_link">
     <inertial>
       <origin
         xyz="6.23439633251621E-11 -8.07158714866141E-10 -0.000689907751152852"
@@ -156,7 +156,7 @@
       </geometry>
     </collision>
   </link>
-  <gazebo reference="rigth_wheel_link">
+  <gazebo reference="right_wheel_link">
     <mu1>1.0</mu1>
     <mu2>1.0</mu2>
     <kp>500000.0</kp>
@@ -164,7 +164,7 @@
   </gazebo>
 
   <joint
-    name="rigth_wheel_joint"
+    name="right_wheel_joint"
     type="continuous">
     <origin
       xyz="0.10312 -0.10179 0.0117"
@@ -172,7 +172,7 @@
     <parent
       link="base_link" />
     <child
-      link="rigth_wheel_link" />
+      link="right_wheel_link" />
     <axis
       xyz="0 0 -1" />
     <limit
@@ -239,7 +239,7 @@
       velocity="100" />
   </joint>
   <link
-    name="rigth_scatter_wheel_link">
+    name="right_scatter_wheel_link">
     <inertial>
       <origin
         xyz="0.0165000007732531 -2.56859422620437E-10 0.0124600921799567"
@@ -279,7 +279,7 @@
     </collision>
   </link>
   <joint
-    name="rigth_scatter_wheel_joint"
+    name="right_scatter_wheel_joint"
     type="fixed">
     <origin
       xyz="-0.053876 -0.090391 0.0117"
@@ -287,7 +287,7 @@
     <parent
       link="base_link" />
     <child
-      link="rigth_scatter_wheel_link" />
+      link="right_scatter_wheel_link" />
     <axis
       xyz="0 0 0" />
     <limit
@@ -295,7 +295,7 @@
       velocity="100" />
   </joint>
   <link
-    name="lidar_Link">
+    name="laser_Link">
     <inertial>
       <origin
         xyz="0.000755611314601279 -0.0115211306766573 -0.0160015265158407"
@@ -335,7 +335,7 @@
     </collision>
   </link>
   <joint
-    name="lidar_joint"
+    name="laser_joint"
     type="fixed">
     <origin
       xyz="0.017496 0.0028977 0.17995"
@@ -343,7 +343,7 @@
     <parent
       link="base_link" />
     <child
-      link="lidar_Link" />
+      link="laser_Link" />
     <axis
       xyz="0 0 0" />
   </joint>
@@ -564,7 +564,7 @@
     <plugin name="diff_drive_controller" filename="libgazebo_ros_diff_drive.so">
       <update_rate>50</update_rate>
       <left_joint>left_wheel_joint</left_joint>
-      <right_joint>rigth_wheel_joint</right_joint>
+      <right_joint>right_wheel_joint</right_joint>
       <wheel_separation>0.210</wheel_separation> <!-- Distancia lateral entre centros de rueda -->
       <wheel_diameter>0.065</wheel_diameter>   <!-- Diámetro de tus ruedas -->
       <max_wheel_torque>20</max_wheel_torque>

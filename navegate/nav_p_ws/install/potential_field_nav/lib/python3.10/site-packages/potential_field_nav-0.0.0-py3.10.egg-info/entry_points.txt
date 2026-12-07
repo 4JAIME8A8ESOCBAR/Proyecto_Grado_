@@ -1,0 +1,2 @@
+[console_scripts]
+potential_field_navigator = potential_field_nav.physical_navigator:main

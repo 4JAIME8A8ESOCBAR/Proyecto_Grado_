@@ -1,0 +1,2 @@
+[console_scripts]
+potential_field_nav_sim = potential_field_nav_sim.main:main

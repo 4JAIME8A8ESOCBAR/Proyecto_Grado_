@@ -1,0 +1,21 @@
+[1.031s] Invoking command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/potential_field_nav_sim': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/potential_field_nav_sim/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/potential_field_nav_sim build --build-base /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav_sim/build install --record /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav_sim/install.log --install-scripts $base/lib/potential_field_nav_sim --single-version-externally-managed install_data
+[1.264s] running egg_info
+[1.279s] writing ../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info/PKG-INFO
+[1.279s] writing dependency_links to ../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info/dependency_links.txt
+[1.280s] writing entry points to ../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info/entry_points.txt
+[1.280s] writing requirements to ../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info/requires.txt
+[1.280s] writing top-level names to ../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info/top_level.txt
+[1.314s] reading manifest file '../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info/SOURCES.txt'
+[1.315s] writing manifest file '../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info/SOURCES.txt'
+[1.315s] running build
+[1.315s] running build_py
+[1.316s] running install
+[1.319s] running install_lib
+[1.340s] running install_data
+[1.340s] running install_egg_info
+[1.361s] removing '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/potential_field_nav_sim/lib/python3.10/site-packages/potential_field_nav_sim-0.0.0-py3.10.egg-info' (and everything under it)
+[1.361s] Copying ../../build/potential_field_nav_sim/potential_field_nav_sim.egg-info to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/potential_field_nav_sim/lib/python3.10/site-packages/potential_field_nav_sim-0.0.0-py3.10.egg-info
+[1.362s] running install_scripts
+[1.402s] Installing potential_field_nav_sim script to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/potential_field_nav_sim/lib/potential_field_nav_sim
+[1.402s] writing list of installed files to '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav_sim/install.log'
+[1.425s] Invoked command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/potential_field_nav_sim' returned '0': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/potential_field_nav_sim/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/potential_field_nav_sim build --build-base /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav_sim/build install --record /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav_sim/install.log --install-scripts $base/lib/potential_field_nav_sim --single-version-externally-managed install_data

@@ -1,6 +1,0 @@
-[0.635s] Invoking command in '/home/ubuntu/ros_ws/build/scanbot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake /home/ubuntu/ros_ws/src/scanbot_description -DCMAKE_INSTALL_PREFIX=/home/ubuntu/ros_ws/install/scanbot_description
-[0.651s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
-[0.818s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
-[0.893s] -- Configuring done (0.2s)
-[0.897s] -- Generating done (0.0s)
-[0.899s] -- Build files have been written to: /home/ubuntu/ros_ws/build/scanbot_description

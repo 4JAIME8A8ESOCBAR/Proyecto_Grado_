@@ -9,7 +9,7 @@ def generate_launch_description():
                 'ros2', 'bag', 'record',
                 '-o', '/home/ubuntu/ros_ws/bags/sesion_auto',
                 '/odom', '/odometry/filtered', '/imu', '/tf', '/tf_static',
-                '/diagnostics', '/scan', '/map',
+                '/diagnostics', '/scan', '/map', '/joint_states', '/cmd_vel',
             ],
             output='screen',
         ),

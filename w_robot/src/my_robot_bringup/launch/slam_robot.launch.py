@@ -12,6 +12,7 @@ from launch_ros.actions import Node
 def generate_launch_description():
     bringup_pkg = get_package_share_directory('robot_bringup')
     view_pkg = get_package_share_directory('view_robot_pkg')
+    potential_pkg = get_package_share_directory('potential_field_nav')
 
     # URDF del robot (compartido en el paquete view_robot_pkg)
     urdf_file = os.path.join(view_pkg, 'urdf', 'robot_description.urdf')
@@ -86,6 +87,21 @@ def generate_launch_description():
             'use_sim_time': use_sim_time,
         }.items())
 
+    # 5. Navegacion por Campos de Potencial: /scan + /odom -> /cmd_vel
+    #    (mismo law que POTENTIAL_FIELD.md, para el robot fisico con RPLIDAR A1)
+    potential_field = Node(
+        package='potential_field_nav',
+        executable='potential_field_navigator',
+        name='potential_field_navigator',
+        parameters=[os.path.join(potential_pkg, 'config', 'params.yaml')],
+        remappings=[
+            ('/scan', '/scan'),
+            ('/odom', '/odom'),
+            ('/cmd_vel', '/cmd_vel'),
+            ('/nn/spatial_detections', '/nn/spatial_detections'),
+        ],
+        output='screen')
+
     return LaunchDescription([
         declare_slam_params,
         declare_use_sim_time,
@@ -95,4 +111,5 @@ def generate_launch_description():
         rsp,
         ekf,
         slam,
+        potential_field,
     ])

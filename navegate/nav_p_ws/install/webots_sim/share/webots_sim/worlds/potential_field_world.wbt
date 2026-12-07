@@ -1,0 +1,134 @@
+<?xml version="1.0"?>
+<world name="potential_field_world">
+  <time>0.0</time>
+  <audio name="audio">
+    <gain>1.0</gain>
+  </audio>
+  <environment>
+    <sky>
+      <color>0.7 0.8 1.0 1.0</color>
+    </sky>
+    <ambient>
+      <color>0.3 0.3 0.3 1.0</color>
+    </ambient>
+    <background>
+      <color>0.3 0.3 0.3 1.0</color>
+    </background>
+  </environment>
+  <physics type="ode">
+    <max_step>1</max_step>
+    <real_time_factor>1.0</real_time_factor>
+  </physics>
+  <scene>
+    <ambient>0.3 0.3 0.3 1.0</ambient>
+    <background>0.7 0.8 1.0 1.0</background>
+  </scene>
+
+  <model name="ground_plane">
+    <static>true</static>
+    <body name="ground_plane_body">
+      <link name="ground_plane_link">
+        <collision name="ground_collision">
+          <geometry>
+            <plane>
+              <normal>0 0 -1</normal>
+              <segmentsA>1</segmentsA>
+              <segmentsB>1</segmentsB>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+        </collision>
+      </link>
+    </body>
+  </model>
+
+  <model name="wall_back">
+    <static>true</static>
+    <body name="wall_back_body">
+      <link name="wall_back_link">
+        <pose>0 2.5 1.0 0 0 0</pose>
+        <collision name="wall_collision">
+          <geometry>
+            <box>
+              <size>6.0 0.2 2.0</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </body>
+  </model>
+
+  <model name="wall_left">
+    <static>true</static>
+    <body name="wall_left_body">
+      <link name="wall_left_link">
+        <pose>-2.5 0.0 1.0 0 0 0</pose>
+        <collision name="wall_collision">
+          <geometry>
+            <box>
+              <size>0.2 5.0 2.0</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </body>
+  </model>
+
+  <model name="wall_right">
+    <static>true</static>
+    <body name="wall_right_body">
+      <link name="wall_right_link">
+        <pose>2.5 0.0 1.0 0 0 0</pose>
+        <collision name="wall_collision">
+          <geometry>
+            <box>
+              <size>0.2 5.0 2.0</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </body>
+  </model>
+
+  <model name="box_obstacle">
+    <static>true</static>
+    <body name="box_obstacle_body">
+      <link name="box_obstacle_link">
+        <pose>1.0 1.0 0.3 0 0 0</pose>
+        <collision name="box_collision">
+          <geometry>
+            <box>
+              <size>0.6 0.6 0.6</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </body>
+  </model>
+
+  <model name="PotentialFieldRobot">
+    <static>false</static>
+    <body name="base_body">
+      <link name="base_link">
+        <inertial>
+          <origin>0 0 0.05 0 0 0</origin>
+          <mass>1.0</mass>
+          <ixx>0.0038</ixx>
+          <iyy>0.006</iyy>
+          <izz>0.009</izz>
+        </inertial>
+        <collision name="base_collision">
+          <geometry>
+            <sphere>
+              <radius>0.09</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+    </body>
+  </model>
+
+  <controller name="potential_field_controller" file="/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/webots_sim/controllers/potential_field_controller.py" type="python">
+    <dynamic>true</dynamic>
+  </controller>
+</world>

@@ -1,0 +1,20 @@
+potential_field_navigator:
+  ros__parameters:
+    k_attractive: 1.0
+    k_repulsive: 0.3
+    repulsive_range: 0.5
+    obstacle_threshold: 0.15
+    max_speed: 0.5
+    min_speed: 0.05
+    max_angular: 1.0
+    k_angular: 2.0
+    goal_x: 2.0
+    goal_y: 2.0
+    control_rate_hz: 10.0
+    goal_tolerance: 0.2
+
+    # Seguridad persona (OAK-D): si hay persona detectada dentro del umbral, frenar
+    person_safety_enabled: true
+    person_distance_threshold: 1.0   # metros
+    person_score_threshold: 0.5      # confianza minima para considerar la deteccion
+    use_imu_yaw: true                 # usar yaw del IMU (fusion con odom) en el control

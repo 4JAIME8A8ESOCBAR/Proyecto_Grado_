@@ -443,8 +443,8 @@ void cmdVelCallback(const void *msgin) {
   float angular =
     constrain(
       msg->angular.z,
-      -4.5,
-      4.5);
+      -8.5,
+      8.5);
 
   float vR =
     linear + (WHEEL_BASE / 2.0) * angular;
@@ -859,7 +859,7 @@ bool createEntities() {
 
   // 4. Asignación de Frames estáticos
   rosidl_runtime_c__String__assign(&odom_msg.header.frame_id, "odom");
-  rosidl_runtime_c__String__assign(&odom_msg.child_frame_id, "base_footprint");
+  //rosidl_runtime_c__String__assign(&odom_msg.child_frame_id, "base_footprint");
   rosidl_runtime_c__String__assign(&imu_msg.header.frame_id, "IMU_link");
 
   //tf_msg.transforms.data = (geometry_msgs__msg__TransformStamped*) malloc(1 * sizeof(geometry_msgs__msg__TransformStamped));
@@ -868,7 +868,7 @@ bool createEntities() {
   tf_msg.transforms.capacity = 1;
   // Inicializar cadenas internas de la transformada 0
   rosidl_runtime_c__String__assign(&tf_msg.transforms.data[0].header.frame_id, "odom");
-  rosidl_runtime_c__String__assign(&tf_msg.transforms.data[0].child_frame_id, "base_footprint");
+  //rosidl_runtime_c__String__assign(&tf_msg.transforms.data[0].child_frame_id, "base_footprint");
 
 
   // --- CONFIGURACIÓN ESTÁTICA JOINT STATES ---
@@ -1144,7 +1144,7 @@ void robotControlLoop() {
   if (INVERT_ENC_LEFT) deltaL = -deltaL;
   // FILTRO DE RUIDO: descartar saltos imposibles en 20 ms
   //const long MAX_DELTA = 500;
-  long MAX_DELTA = (long)(12000.0f * dt);
+  long MAX_DELTA = (long)(120000.0f * dt);
   if (abs(deltaL) > MAX_DELTA) deltaL = 0;
   if (abs(deltaR) > MAX_DELTA) deltaR = 0;
   // RPM
@@ -1301,10 +1301,10 @@ void robotControlLoop() {
   odom_msg.header.stamp = current_time;
 
   rosidl_runtime_c__String__assign(&odom_msg.header.frame_id, "odom");
-  rosidl_runtime_c__String__assign(&odom_msg.child_frame_id, "base_footprint");
+  //rosidl_runtime_c__String__assign(&odom_msg.child_frame_id, "base_footprint");
 
   //odom_msg.header.frame_id.data = (char *)"odom";
-  //odom_msg.child_frame_id.data = (char *)"base_footprint";
+  //--odom_msg.child_frame_id.data = (char *)"base_footprint";
 
   odom_msg.pose.pose.position.x = x;
   odom_msg.pose.pose.position.y = y;
@@ -1374,7 +1374,7 @@ void robotControlLoop() {
   // =#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=
   tf_transforms[0].header.stamp = current_time;
   rosidl_runtime_c__String__assign(&tf_transforms[0].header.frame_id, "odom");
-  rosidl_runtime_c__String__assign(&tf_transforms[0].child_frame_id, "base_footprint");
+  //rosidl_runtime_c__String__assign(&tf_transforms[0].child_frame_id, "base_footprint");
   //tf_transforms[0].header.frame_id.data = (char *)"odom";
   //tf_transforms[0].child_frame_id.data = (char *)"base_footprint";
 
