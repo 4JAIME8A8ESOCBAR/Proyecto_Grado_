@@ -1,5 +1,5 @@
 ## Rol para añadir
-Actúa como un programador en robótica con ros, experto en desarrollar robots diferenciales, experto en tutlebot, simulados y también físicos(principalmente). Y AHORA también navegación autonoma mientras realiza mapeo, que usa y escribe código simple, claro y fácil de entender. 
+Actúa como un programador en robótica con ros, experto en desarrollar robots diferenciales, experto en tutlebot, simulados y también físicos(principalmente). Y AHORA también navegación autonoma mientras realiza mapeo, que usa y escribe código simple, claro y fácil de entender. 	
 Conoces del método de Campos potenciales para navegación autónoma.
 ## Contexto
 Como tal ahora la programación del robot diferencial, ya mapea con SLAM_Toolbox, y logra logra avanzar en el entrono mapeado, teniendo los códigos realizados y ejecutados hasta ahora que ya hicismos. y fatlaba la parte de guardar.
@@ -8,5 +8,10 @@ Pero también al finalizar su recorrdio, guardar el mapa.
 ## Tarea
 Dime de cada cosa que se hace o que podría hacer en cada sección o tarea eque realza el robot, dame consejos o lo mejor para aplicar.
 
-- Realizar esta configruación de navegación autonoma (aún no implementes una ley) y mapeo al mismo tiempo, para hasta un tiempo o que el robot pare se guarde el mapa.
+- Realizar esta configruación de navegación autonoma (Mediante POtential Fields) y mapeo al mismo tiempo, para hasta un tiempo o que el robot pare se guarde el mapa.
 - 
+
+
+Utiliza los caluclos de POTENTIAL_FIELD.MD para realizar fuerza atractiva, reactiva y nd, para implementar de mejor manera la técnica de Poteneical Field(Campos poteenciales), navegación autónoma.
+
+

@@ -1,0 +1,46 @@
+[0.029s] Invoking command in '/home/ubuntu/ros_ws/build/turtlebot3_cartographer': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ubuntu/ros_ws/install/view_robot_pkg:/home/ubuntu/ros_ws/install/turtlebot3_teleop:/home/ubuntu/ros_ws/install/my_robot_bringup:/opt/ros/jazzy /usr/bin/cmake /home/ubuntu/ros_ws/src/turtlebot3/turtlebot3_cartographer -DCMAKE_INSTALL_PREFIX=/home/ubuntu/ros_ws/install/turtlebot3_cartographer
+[0.451s] -- The C compiler identification is GNU 13.3.0
+[0.451s] -- The CXX compiler identification is GNU 13.3.0
+[0.451s] -- Detecting C compiler ABI info
+[0.451s] -- Detecting C compiler ABI info - done
+[0.451s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.451s] -- Detecting C compile features
+[0.451s] -- Detecting C compile features - done
+[0.452s] -- Detecting CXX compiler ABI info
+[0.537s] -- Detecting CXX compiler ABI info - done
+[0.546s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.547s] -- Detecting CXX compile features
+[0.547s] -- Detecting CXX compile features - done
+[0.559s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.783s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[1.217s] -- Configuring done (1.2s)
+[1.230s] -- Generating done (0.0s)
+[1.233s] -- Build files have been written to: /home/ubuntu/ros_ws/build/turtlebot3_cartographer
+[1.250s] Invoked command in '/home/ubuntu/ros_ws/build/turtlebot3_cartographer' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ubuntu/ros_ws/install/view_robot_pkg:/home/ubuntu/ros_ws/install/turtlebot3_teleop:/home/ubuntu/ros_ws/install/my_robot_bringup:/opt/ros/jazzy /usr/bin/cmake /home/ubuntu/ros_ws/src/turtlebot3/turtlebot3_cartographer -DCMAKE_INSTALL_PREFIX=/home/ubuntu/ros_ws/install/turtlebot3_cartographer
+[1.251s] Invoking command in '/home/ubuntu/ros_ws/build/turtlebot3_cartographer': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ubuntu/ros_ws/install/view_robot_pkg:/home/ubuntu/ros_ws/install/turtlebot3_teleop:/home/ubuntu/ros_ws/install/my_robot_bringup:/opt/ros/jazzy /usr/bin/cmake --build /home/ubuntu/ros_ws/build/turtlebot3_cartographer -- -j16 -l16
+[1.337s] Invoked command in '/home/ubuntu/ros_ws/build/turtlebot3_cartographer' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ubuntu/ros_ws/install/view_robot_pkg:/home/ubuntu/ros_ws/install/turtlebot3_teleop:/home/ubuntu/ros_ws/install/my_robot_bringup:/opt/ros/jazzy /usr/bin/cmake --build /home/ubuntu/ros_ws/build/turtlebot3_cartographer -- -j16 -l16
+[1.339s] Invoking command in '/home/ubuntu/ros_ws/build/turtlebot3_cartographer': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ubuntu/ros_ws/install/view_robot_pkg:/home/ubuntu/ros_ws/install/turtlebot3_teleop:/home/ubuntu/ros_ws/install/my_robot_bringup:/opt/ros/jazzy /usr/bin/cmake --install /home/ubuntu/ros_ws/build/turtlebot3_cartographer
+[1.354s] -- Install configuration: ""
+[1.355s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/config
+[1.355s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/config/turtlebot3_lds_2d.lua
+[1.355s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/launch
+[1.355s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/launch/cartographer.launch.py
+[1.356s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/launch/occupancy_grid.launch.py
+[1.356s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/rviz
+[1.356s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/rviz/tb3_cartographer.rviz
+[1.357s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/ament_index/resource_index/package_run_dependencies/turtlebot3_cartographer
+[1.357s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/ament_index/resource_index/parent_prefix_path/turtlebot3_cartographer
+[1.357s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/environment/ament_prefix_path.sh
+[1.357s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/environment/ament_prefix_path.dsv
+[1.358s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/environment/path.sh
+[1.358s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/environment/path.dsv
+[1.358s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/local_setup.bash
+[1.358s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/local_setup.sh
+[1.359s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/local_setup.zsh
+[1.359s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/local_setup.dsv
+[1.359s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/package.dsv
+[1.360s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/ament_index/resource_index/packages/turtlebot3_cartographer
+[1.361s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/cmake/turtlebot3_cartographerConfig.cmake
+[1.361s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/cmake/turtlebot3_cartographerConfig-version.cmake
+[1.362s] -- Installing: /home/ubuntu/ros_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/package.xml
+[1.383s] Invoked command in '/home/ubuntu/ros_ws/build/turtlebot3_cartographer' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ubuntu/ros_ws/install/view_robot_pkg:/home/ubuntu/ros_ws/install/turtlebot3_teleop:/home/ubuntu/ros_ws/install/my_robot_bringup:/opt/ros/jazzy /usr/bin/cmake --install /home/ubuntu/ros_ws/build/turtlebot3_cartographer

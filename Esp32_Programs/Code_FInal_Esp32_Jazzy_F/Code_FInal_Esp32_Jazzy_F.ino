@@ -443,8 +443,8 @@ void cmdVelCallback(const void *msgin) {
   float angular =
     constrain(
       msg->angular.z,
-      -8.5,
-      8.5);
+      -10.5,
+      10.5);
 
   float vR =
     linear + (WHEEL_BASE / 2.0) * angular;

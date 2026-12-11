@@ -189,7 +189,10 @@ Visualization Manager:
         Reliability Policy: Reliable
         Value: /oak/person_marker
       Frame: base_link
-      Scale: 0.1
+      Scale:
+        X: 0.1
+        Y: 0.1
+        Z: 0.1
       Value: true
     - Alpha: 1
       Class: rviz_default_plugins/Map

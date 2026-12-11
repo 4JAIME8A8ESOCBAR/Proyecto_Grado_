@@ -8,11 +8,16 @@
 /home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/launch/slam_robot.launch.py
 /home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/launch/slam_view.launch.py
 /home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/launch/record_bag.launch.py
+/home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/launch/slam_nav_person.launch.py
 /home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/launch/foxglove_bridge.launch.py
 /home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/config/nav2_params.yaml
 /home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/config/foxglove_layout.json
 /home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/config/ekf.yaml
 /home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/config/mapper_params_online_async.yaml
+/home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/config/slam_nav_person.rviz
+/home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/rviz/slam_view.rviz
+/home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/rviz/rviz_pg.rviz
+/home/ubuntu/ros_ws/install/my_robot_bringup/share/my_robot_bringup/rviz/RViz_pg.rviz
 /home/ubuntu/ros_ws/install/my_robot_bringup/lib/python3.12/site-packages/my_robot_bringup-0.0.0-py3.12.egg-info/requires.txt
 /home/ubuntu/ros_ws/install/my_robot_bringup/lib/python3.12/site-packages/my_robot_bringup-0.0.0-py3.12.egg-info/SOURCES.txt
 /home/ubuntu/ros_ws/install/my_robot_bringup/lib/python3.12/site-packages/my_robot_bringup-0.0.0-py3.12.egg-info/top_level.txt

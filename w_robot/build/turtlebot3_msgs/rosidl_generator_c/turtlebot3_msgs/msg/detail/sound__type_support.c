@@ -5,9 +5,9 @@
 #include <string.h>
 
 #include "turtlebot3_msgs/msg/detail/sound__struct.h"
-#include "turtlebot3_msgs/msg/detail/sound__type_support.h"
 #include "turtlebot3_msgs/msg/detail/sound__functions.h"
 #include "rosidl_typesupport_interface/macros.h"
+#include "turtlebot3_msgs/msg/detail/sound__type_support.h"
 
 #ifdef __cplusplus
 extern "C"

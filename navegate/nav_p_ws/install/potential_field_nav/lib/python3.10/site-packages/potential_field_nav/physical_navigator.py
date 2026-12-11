@@ -22,6 +22,8 @@ La logica matematica es la definida en POTENTIAL_FIELD.md:
     v = max_speed * speed_factor   (speed_factor por cercania al obstaculo)
 """
 import math
+import random
+import time
 
 import rclpy
 from rclpy.node import Node
@@ -54,11 +56,20 @@ class PhysicalFieldNavigator(Node):
         self.declare_parameter('max_speed', 0.5)
         self.declare_parameter('min_speed', 0.05)
         self.declare_parameter('max_angular', 1.0)
+        self.declare_parameter('min_angular', 0.4)
         self.declare_parameter('k_angular', 2.0)
         self.declare_parameter('goal_x', 2.0)
         self.declare_parameter('goal_y', 2.0)
         self.declare_parameter('control_rate_hz', 10.0)
         self.declare_parameter('goal_tolerance', 0.2)
+
+        # ---------------- Exploracion automatica (goals aleatorios crecientes) ----
+        self.declare_parameter('auto_explore', False)
+        self.declare_parameter('explore_radius_start', 0.8)   # m
+        self.declare_parameter('explore_radius_max', 2.5)     # m (2.5 => cubre ~5m x 5m alrededor)
+        self.declare_parameter('explore_radius_step', 0.4)    # m
+        self.declare_parameter('explore_goal_timeout_s', 25.0)
+        self.declare_parameter('explore_min_advance', 0.15)   # m, progreso minimo para no considerar "atascado" 
 
         # ---------------- Parámetros de seguridad (persona OAK-D) ----------
         self.declare_parameter('person_safety_enabled', True)
@@ -73,6 +84,7 @@ class PhysicalFieldNavigator(Node):
         self.max_speed = float(self.get_parameter('max_speed').value)
         self.min_speed = float(self.get_parameter('min_speed').value)
         self.max_angular = float(self.get_parameter('max_angular').value)
+        self.min_angular = float(self.get_parameter('min_angular').value)
         self.k_angular = float(self.get_parameter('k_angular').value)
         self.goal_x = float(self.get_parameter('goal_x').value)
         self.goal_y = float(self.get_parameter('goal_y').value)
@@ -82,6 +94,13 @@ class PhysicalFieldNavigator(Node):
         self.person_distance_threshold = float(self.get_parameter('person_distance_threshold').value)
         self.person_score_threshold = float(self.get_parameter('person_score_threshold').value)
         self.use_imu_yaw = bool(self.get_parameter('use_imu_yaw').value)
+
+        self.auto_explore = bool(self.get_parameter('auto_explore').value)
+        self.explore_radius_start = float(self.get_parameter('explore_radius_start').value)
+        self.explore_radius_max = float(self.get_parameter('explore_radius_max').value)
+        self.explore_radius_step = float(self.get_parameter('explore_radius_step').value)
+        self.explore_goal_timeout_s = float(self.get_parameter('explore_goal_timeout_s').value)
+        self.explore_min_advance = float(self.get_parameter('explore_min_advance').value)
 
         # ---------------- Estado del robot ----------------
         self.robot_x = 0.0
@@ -93,6 +112,14 @@ class PhysicalFieldNavigator(Node):
         self.temperature = None
         self.humidity = None
         self.goal_reached = False
+
+        # ---------------- Exploracion automatica ----------------
+        self.explore_radius = self.explore_radius_start
+        self.explore_goal_start_time = time.time()
+        self.explore_last_distance = None
+        random.seed()  # nueva semilla en cada ejecucion (reinicio = nuevo patron)
+        if self.auto_explore:
+            self._set_random_goal(initial=True)
 
         # ---------------- Estado de la persona (OAK-D) ----------------
         self.person_detected = False
@@ -206,6 +233,51 @@ class PhysicalFieldNavigator(Node):
             angle += 2.0 * math.pi
         return angle
 
+    def _set_random_goal(self, initial=False):
+        """Elige un goal aleatorio dentro de un radio creciente alrededor del origen (0,0).
+
+        - Empieza pequeno (explore_radius_start) y aumenta hasta explore_radius_max.
+        - Cada ejecucion/reinicio comienza desde el radio inicial (no se persiste estado).
+        """
+        if not initial:
+            # Aumentar radio gradualmente para cubrir mas area (hasta ~5m x 5m alrededor)
+            self.explore_radius = min(self.explore_radius_max, self.explore_radius + self.explore_radius_step)
+        radius = random.uniform(max(0.3, self.explore_radius * 0.5), max(0.3, self.explore_radius))
+        angle = random.uniform(-math.pi, math.pi)
+        self.goal_x = radius * math.cos(angle)
+        self.goal_y = radius * math.sin(angle)
+        self.goal_reached = False
+        self.explore_goal_start_time = time.time()
+        self.explore_last_distance = None
+        self.get_logger().info(
+            f'[Exploracion] Nuevo goal: x={self.goal_x:.2f} y={self.goal_y:.2f} '
+            f'(radio={self.explore_radius:.2f}m, max={self.explore_radius_max:.2f}m)')
+
+    def _maybe_update_explore_goal(self, distance_goal):
+        """Si explora automaticamente, cambia goal al llegar o si se agota el tiempo."""
+        if not self.auto_explore:
+            return
+        now = time.time()
+        elapsed = now - self.explore_goal_start_time
+        if distance_goal < self.goal_tolerance:
+            self.get_logger().info('[Exploracion] Meta alcanzada, seleccionando siguiente goal...')
+            self._set_random_goal(initial=False)
+            return
+        # Si no hay progreso suficiente tras timeout, saltar a otro goal
+        if self.explore_last_distance is None:
+            self.explore_last_distance = distance_goal
+        if elapsed >= self.explore_goal_timeout_s:
+            progress = self.explore_last_distance - distance_goal
+            if progress < self.explore_min_advance:
+                self.get_logger().warn(
+                    f'[Exploracion] Sin progreso suficiente ({progress:.2f}m en {elapsed:.1f}s). '
+                    'Cambiando goal...')
+                self._set_random_goal(initial=False)
+            else:
+                # hubo progreso: extender ventana y seguir
+                self.explore_last_distance = distance_goal
+                self.explore_goal_start_time = now
+
     # ---------------- Control ----------------
     def control_loop(self):
         # Seguridad: persona detectada (standing/lying) -> frenar
@@ -222,10 +294,17 @@ class PhysicalFieldNavigator(Node):
 
         distance_goal = math.hypot(self.goal_x - self.robot_x, self.goal_y - self.robot_y)
         if distance_goal < self.goal_tolerance:
-            self.goal_reached = True
-            self.get_logger().info('¡Meta alcanzada!')
-            self.cmd_pub.publish(Twist())
-            return
+            if self.auto_explore:
+                self._maybe_update_explore_goal(distance_goal)
+                distance_goal = math.hypot(self.goal_x - self.robot_x, self.goal_y - self.robot_y)
+            else:
+                self.goal_reached = True
+                self.get_logger().info('¡Meta alcanzada!')
+                self.cmd_pub.publish(Twist())
+                return
+        elif self.auto_explore:
+            self._maybe_update_explore_goal(distance_goal)
+            distance_goal = math.hypot(self.goal_x - self.robot_x, self.goal_y - self.robot_y)
 
         # 1) Fuerza atractiva
         dx = self.goal_x - self.robot_x
@@ -266,44 +345,96 @@ class PhysicalFieldNavigator(Node):
         fy = fy_att + fy_rep
         net_magnitude = math.hypot(fx, fy)
 
+        # yaw: se prefiere el del EKF (fusion de /odom + /imu) o el del IMU segun parametro
+        current_yaw = self.imu_yaw if (self.use_imu_yaw and self.imu_yaw is not None) else self.robot_yaw
+
+        valid = []
+        front_ranges = []
+        front_stop_ranges = []
+        left_clearance = 0.0
+        right_clearance = 0.0
+        left_count = 0
+        right_count = 0
+        front_half_angle = math.radians(70.0)       # sector frontal amplio (reduccion de velocidad)
+        front_stop_angle = math.radians(30.0)       # sector frontal estrecho (frenado de maniobra)
+        for i, distance in enumerate(self.laser_data.ranges):
+            if distance < range_min or distance > range_max or math.isinf(distance) or math.isnan(distance):
+                continue
+            valid.append(distance)
+            angle = angle_min + i * angle_increment
+            # Sector frontal amplio: usado para reducir velocidad
+            if -front_half_angle <= angle <= front_half_angle:
+                front_ranges.append(distance)
+            # Sector frontal estrecho: usado para decidir si hay que detener avance
+            if -front_stop_angle <= angle <= front_stop_angle:
+                front_stop_ranges.append(distance)
+            # Considerar sector frontal-lateral para decidir lado de escape
+            if -math.pi / 2 <= angle <= math.pi / 2:
+                if angle > 0.0:
+                    left_clearance += distance
+                    left_count += 1
+                elif angle < 0.0:
+                    right_clearance += distance
+                    right_count += 1
+        left_avg = (left_clearance / left_count) if left_count > 0 else 0.0
+        right_avg = (right_clearance / right_count) if right_count > 0 else 0.0
+        escape_sign = 1.0 if left_avg >= right_avg else -1.0
+
         twist = Twist()
         if net_magnitude < 0.01:
             # Fuerza neta despreciable (p.ej. obstaculo directo al frente que
             # cancela atraccion y repulsion): usar la direccion de repulsión como
             # fallback para escapar y poder maniobrar.
             rep_mag = math.hypot(fx_rep, fy_rep)
-            desired_angle = math.atan2(fy_rep, fx_rep) if rep_mag >= 0.01 else current_yaw
+            if rep_mag >= 0.01:
+                desired_angle = math.atan2(fy_rep, fx_rep)
+            else:
+                # Sin direccion clara: girar hacia el lado mas despejado
+                desired_angle = self.normalize_angle(current_yaw + escape_sign * (math.pi / 2))
         else:
             desired_angle = math.atan2(fy, fx)
 
-        # yaw: se prefiere el del EKF (fusion de /odom + /imu) o el del IMU segun parametro
-        current_yaw = self.imu_yaw if (self.use_imu_yaw and self.imu_yaw is not None) else self.robot_yaw
         angle_error = self.normalize_angle(desired_angle - current_yaw)
         omega = self.k_angular * angle_error
         omega = max(-self.max_angular, min(self.max_angular, omega))
-        twist.angular.z = omega
 
-        valid = [d for d in self.laser_data.ranges
-                 if self.laser_data.range_min <= d <= self.laser_data.range_max
-                 and not math.isinf(d) and not math.isnan(d)]
         min_obs = min(valid) if valid else self.repulsive_range + 1.0
-        if min_obs < self.obstacle_threshold:
-            speed_factor = max(0.1, min_obs / self.obstacle_threshold)
+        min_front = min(front_ranges) if front_ranges else self.repulsive_range + 1.0
+        min_front_narrow = min(front_stop_ranges) if front_stop_ranges else self.repulsive_range + 1.0
+        if min_front < self.obstacle_threshold:
+            speed_factor = max(0.1, min_front / self.obstacle_threshold)
         else:
             speed_factor = 1.0
 
-        # Si la fuerza neta es despreciable (p.ej. obstaculo directamente al frente
-        # que cancela atractiva y repulsiva), el robot debe DETENERSE, no avanzar.
+        # Maniobra de esquive: solo frenar avance si el obstaculo esta DIRECTAMENTE
+        # al frente (cono estrecho). Esto evita bloquearse en pasillos donde hay
+        # espacio al frente pero paredes cerca a los lados.
+        in_maneuver = min_front_narrow < self.repulsive_range
         v = 0.0
-        if net_magnitude >= 0.01:
-            if min_obs < self.obstacle_threshold:
-                # Obstaculo muy cercano: detenerse para maniobrar
-                # (evita que el robot avance y gire simultaneamente)
+        if net_magnitude >= 0.01 and not in_maneuver:
+            v = self.max_speed * speed_factor
+            v = max(self.min_speed, v)
+        else:
+            v = 0.0
+            # Asegurar giro efectivo durante la maniobra/escape
+            if in_maneuver or net_magnitude < 0.01:
+                if abs(omega) < self.min_angular:
+                    # Si el error angular es casi cero pero estamos bloqueados,
+                    # forzar giro hacia el lado mas despejado.
+                    turn_sign = escape_sign if abs(angle_error) < 0.05 else (1.0 if angle_error >= 0 else -1.0)
+                    omega = turn_sign * self.min_angular
+                # No avanzar mientras gira para evitar choque
                 v = 0.0
-            else:
-                v = self.max_speed * speed_factor
-                v = max(self.min_speed, v)
+
         twist.linear.x = v
+        twist.angular.z = max(-self.max_angular, min(self.max_angular, omega))
+
+        # Debug: estado del control
+        self.get_logger().debug(
+            f'PF: x={self.robot_x:.2f} y={self.robot_y:.2f} yaw={math.degrees(current_yaw):.1f}deg '
+            f'd_goal={distance_goal:.2f} Fnet={net_magnitude:.3f} '
+            f'min_obs={min_obs:.2f} min_front={min_front:.2f} min_front_narrow={min_front_narrow:.2f} '
+            f'v={twist.linear.x:.3f} omega={twist.angular.z:.3f}')
 
         self.cmd_pub.publish(twist)
 

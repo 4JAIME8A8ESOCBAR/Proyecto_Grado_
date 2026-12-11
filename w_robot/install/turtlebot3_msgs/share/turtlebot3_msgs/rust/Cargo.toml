@@ -10,14 +10,14 @@ serde-big-array = { version = "0.5.1", optional = true }
 
 # ROS Dependencies
 std_msgs = "*"
+action_msgs = "*"
 service_msgs = "*"
 geometry_msgs = "*"
 unique_identifier_msgs = "*"
-action_msgs = "*"
 builtin_interfaces = "*"
 
 [features]
-serde = ['dep:serde', 'dep:serde-big-array', 'rosidl_runtime_rs/serde', 'std_msgs/serde', 'service_msgs/serde', 'geometry_msgs/serde', 'unique_identifier_msgs/serde', 'action_msgs/serde', 'builtin_interfaces/serde']
+serde = ['dep:serde', 'dep:serde-big-array', 'rosidl_runtime_rs/serde', 'std_msgs/serde', 'action_msgs/serde', 'service_msgs/serde', 'geometry_msgs/serde', 'unique_identifier_msgs/serde', 'builtin_interfaces/serde']
 
 [package.metadata.rclrs]
 reexport = true

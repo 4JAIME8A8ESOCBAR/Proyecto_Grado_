@@ -1,0 +1,25 @@
+[2.654s] Invoking command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/potential_field_nav': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/potential_field_nav/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/potential_field_nav build --build-base /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav/build install --record /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav/install.log --install-scripts $base/lib/potential_field_nav --single-version-externally-managed install_data
+[3.182s] running egg_info
+[3.208s] writing ../../build/potential_field_nav/potential_field_nav.egg-info/PKG-INFO
+[3.209s] writing dependency_links to ../../build/potential_field_nav/potential_field_nav.egg-info/dependency_links.txt
+[3.210s] writing entry points to ../../build/potential_field_nav/potential_field_nav.egg-info/entry_points.txt
+[3.210s] writing requirements to ../../build/potential_field_nav/potential_field_nav.egg-info/requires.txt
+[3.210s] writing top-level names to ../../build/potential_field_nav/potential_field_nav.egg-info/top_level.txt
+[3.294s] reading manifest file '../../build/potential_field_nav/potential_field_nav.egg-info/SOURCES.txt'
+[3.298s] writing manifest file '../../build/potential_field_nav/potential_field_nav.egg-info/SOURCES.txt'
+[3.298s] running build
+[3.299s] running build_py
+[3.299s] copying potential_field_nav/physical_navigator.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav/build/lib/potential_field_nav
+[3.300s] running install
+[3.314s] running install_lib
+[3.372s] copying /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav/build/lib/potential_field_nav/physical_navigator.py -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/potential_field_nav/lib/python3.10/site-packages/potential_field_nav
+[3.374s] byte-compiling /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/potential_field_nav/lib/python3.10/site-packages/potential_field_nav/physical_navigator.py to physical_navigator.cpython-310.pyc
+[3.381s] running install_data
+[3.382s] copying config/params.yaml -> /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/potential_field_nav/share/potential_field_nav/config
+[3.382s] running install_egg_info
+[3.436s] removing '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/potential_field_nav/lib/python3.10/site-packages/potential_field_nav-0.0.0-py3.10.egg-info' (and everything under it)
+[3.437s] Copying ../../build/potential_field_nav/potential_field_nav.egg-info to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/potential_field_nav/lib/python3.10/site-packages/potential_field_nav-0.0.0-py3.10.egg-info
+[3.443s] running install_scripts
+[3.525s] Installing potential_field_navigator script to /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/potential_field_nav/lib/potential_field_nav
+[3.526s] writing list of installed files to '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav/install.log'
+[3.662s] Invoked command in '/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/src/potential_field_nav' returned '0': PYTHONPATH=/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/andres/Documents/Proyecto_G/navegate/nav_p_ws/install/potential_field_nav/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/potential_field_nav build --build-base /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav/build install --record /home/andres/Documents/Proyecto_G/navegate/nav_p_ws/build/potential_field_nav/install.log --install-scripts $base/lib/potential_field_nav --single-version-externally-managed install_data

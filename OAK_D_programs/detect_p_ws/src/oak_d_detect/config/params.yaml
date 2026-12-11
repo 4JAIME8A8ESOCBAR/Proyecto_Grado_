@@ -43,8 +43,14 @@
     # Publicar imagen con las cajas dibujadas en /oak/rgb/image_annotated
     publish_image: true
 
-    # --- Integracion con RViz2: figura de la persona detectada ---
+    # --- Integracion con RViz2/Foxglove: figura de la persona detectada ---
     person_confirm_frames: 4   # detecciones consecutivas para confirmar la persona
     person_dist_tol: 0.05      # tolerancia (m) de estabilidad entre detecciones
-    marker_frame: base_link    # frame de Rviz2 para la figura
+    marker_frame: base_link    # frame de la figura "en vivo" (relativa al robot)
     marker_radius: 0.1         # radio de la figura (m)
+    marker_persistent: true    # deja marcadores fijos en el mapa al confirmar deteccion
+    marker_map_frame: map      # frame fijo donde quedan los marcadores persistentes
+
+    # --- Guardado CSV (se reinicia/limpia en cada ejecucion) ---
+    save_csv: true
+    csv_path: "/tmp/oak_person_detections.csv"

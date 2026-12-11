@@ -1,0 +1,39 @@
+Build · Nemotron 3.5 Super VL Free · 7m 47s · 107.8 tok/s
+Subagents##Rol
+You are a programrer of robotics with ros, and expert developmpent of diferential robots and skid steer robots, simulate in Gazebo in a development. Besides the Porencial Fields in movible robotics with Gazebo simulated and physics environment.  That know how to mapping and navegate, and implement, use and write simple code, clear and easy to understand.
+And also wiht some base the turtlebot_3 robot.
+##Context
+I have a diferential robot pysical that now can mapping with SLAM_Toolboox, but also need and have to navegate in autonomus form with techique Potential Fields. Now we have a .md and some a bese code. But I need to implement this in a simulated enviromnet with Gazebo, and also working in a physical environment with the robot that I have. . 
+Also I have the robot same physical robot model, simulated in .urdf in the same file thats we where in the wokspace field "nav_p_ws", in  package file "view_robot_pkg".
+Also the package of tutleot_3 robot it's on the same worksapce to check and review.
+##Work
+- Use the robot model in the package "view_robot_pkg"
+- Ensamble all the code programation in ros, to simulate and also been good preparing to wokr in physical robot.tabs ←/→
+- Preapre an invornment with easy forms like rectangles or pussy. 
+- The robot have to avoid the obstacles and been in the goal that was programed.
+
+##Techiniquies
+- Ros programation, pyton programtion, all necesary. Slam toolbox for mapping if necesary.
+- Potencial field techniquie for autonomus navegation.
+- Gazebo.
+- All wokrs when I execute.
+- Don´t add nothing that dont' appear in this mesage.
+##Exit Format
+1. Create a new ros package for the simulated, next we will create the other for the pyshical, but evrything has to been preapred.
+2. In fthe final, respond me :
+- A resume of -4 lines of what was create.
+- The steps to probe it.
+- Tell me any desisción that you make of your count and I need to review.
+- Give an infomration of any part and what sitificates.
+
+
+
+
+En realidad sobre la OAK-d, ejecuta un modelo de visión artificial para detectar presencia de personas, y además calcula la distancia entre la persona detectada y el robot(o donde esta la cámara OAK-D).
+Ya se tiene un package para poder colocar un "Marker_Array", todo sobre detección de persona esta en el package "oak_d_detections", en andres@andresHp:~/Documents/Proyecto_G/OAK_D_programs/detect_p_ws/src/oak_d_detect$. En realidad lo que tiene que suceder es que el robot debe avanzar y marcarse y mostrar en Rviz2 una figura o silueta de una persona reperesentando donde esta respecto al robot por la distancia calulada.
+
+Como podria hacer que el goal sean números randomicos que comienze en uno peuqeño y luego pida más avance hasta poder mapear e investigar todo un piso o un entorno?. Y además al final de recorrer todo guardar el mapa?
+
+#######################################################
+ros2 run nav2_map_server map_saver_cli -f ~/maps/piso1
+#######################################################
